@@ -53,12 +53,14 @@ node build.js --minify --only alert modal
 ## Load from CDN
 To load the library from CDN, drop one of these lines below before your ending </body> tag. Latest releases come here on jsdelivr and here on cdnjs. Other CDN links are also available.
 
-### jsdelivr repository
+**jsdelivr repository**
+
 ```markup
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/bootstrap.native@2.0.15/dist/bootstrap-native-min.js"></script>
 ```
 
-### cdnjs repository
+**cdnjs repository**
+
 ```markup
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap.native/2.0.15/bootstrap-native.min.js"></script>
 ```
