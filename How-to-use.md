@@ -11,7 +11,7 @@ You can also create custom builds, check the README for more info.
 ```
 
 ## RequireJS, CommonJS
-The Native JavaScript for Bootstrap library can be loaded easily via RequireJS or CommonJS, so if you are using a module loader, you can also use this library via require() as well. Here's how to do it:
+The Native JavaScript for Bootstrap library can be loaded easily via **RequireJS** or **CommonJS**, so if you are using a module loader, you can also use this library via `require()` as well. Here's how to do it:
 
 ```js
 // reference the library as dependency
@@ -21,16 +21,45 @@ var bsn = require("bootstrap.native");
 var btn = new bsn.Button(element,option);
 ```
 
-Community contributors have written some [more guidance](https://github.com/thednp/bootstrap.native#usage) on this topic, so make sure to check it.
+## Custom Builds
+
+You can make a custom build of `bootstrap.native`, including only the modules you need, by using the `build.js` and `build-v4.js` scripts.
+
+**Usage**:
+
+```
+$ node build.js --help
+node build.js [--minify] [--ignore=<modules>...|--only=<modules>...]
+
+Options:
+  --minify, -m  Minify output                         [boolean] [default: false]
+  --ignore, -i  Omit the given module(s) from the bundle                 [array]
+  --only        Only include the given module(s) in the bundle           [array]
+  --help        Show help                                              [boolean]
+
+Running without --ignore or --only will compile all the modules.
+Writes to stdout
+```
+
+A quick usage case could be:
+```js
+// include only Alert and Modal
+node build.js --minify --only alert modal
+```
+
+*nix users can run `./build.js` as well as node `build.js`.
 
 
 ## Load from CDN
 To load the library from CDN, drop one of these lines below before your ending </body> tag. Latest releases come here on jsdelivr and here on cdnjs. Other CDN links are also available.
 
+### jsdelivr repository
 ```markup
-<!-- jsdelivr repo -->
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/bootstrap.native@2.0.15/dist/bootstrap-native-min.js"></script>
-<!-- or cdnjs repo -->
+```
+
+### cdnjs repository
+```markup
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap.native/2.0.15/bootstrap-native.min.js"></script>
 ```
 
