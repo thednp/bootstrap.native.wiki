@@ -42,16 +42,16 @@ Writes to stdout
 ```
 
 A quick usage case could be:
-```js
+
+```
 // include only Alert and Modal
 node build.js --minify --only alert modal
 ```
 
-*nix users can run `./build.js` as well as node `build.js`.
-
+> *nix users can run `./build.js` as well as `node build.js`.
 
 ## Load from CDN
-To load the library from CDN, drop one of these lines below before your ending </body> tag. Latest releases come here on jsdelivr and here on cdnjs. Other CDN links are also available.
+To load the library from CDN, drop one of these lines below before your ending `</body>` tag.
 
 **jsdelivr repository**
 
@@ -65,7 +65,7 @@ To load the library from CDN, drop one of these lines below before your ending <
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap.native/2.0.15/bootstrap-native.min.js"></script>
 ```
 
-As most of the scripts manipulate the DOM when ready, there is no need to include a `document.ready` like statement or link the script(s) in the `<head>`. We don't do that with native JavaScript unless required by a special occasion.
+Latest releases [come here](https://www.jsdelivr.com/#!bootstrap.native) on jsdelivr and [here](https://cdnjs.com/libraries/bootstrap.native) on cdnjs. Other [CDN links](https://duckduckgo.com/?q=bootstrap+native+cdn) are also available.
 
 ## Working locally
 
