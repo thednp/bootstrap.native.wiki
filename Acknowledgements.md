@@ -4,6 +4,11 @@ That's right, all components including **Tooltip** and **Popover** are initializ
 ## Use the right files
 The library uses a set of utilities required by the components, like a selector utility, CSS class checking and manipulation or event handling. This is why you cannot use the files in the `/lib` folder right away.
 
+## Link the library the right way
+The library needs to be linked at the end of your site's `<body>`, in contrast with the original jQuery plugins, for many reasons, in short most of the scripts manipulate the **DOM** when ready, so there is no need to include a `document.ready` like statement or link the script(s) in the `<head>`. 
+
+We don't do that with native JavaScript unless required by a special occasion.
+
 ## Some features have been dropped
 I personally never found any use of them and/or Bootstrap developers decided to remove them. For instance **Tooltip** and **Popover** don't expose a `destroy()` public method or a `show` option for **Modal** due to the flexibility nature of native JavaScript, but that's fully explained for each component.
 
