@@ -17,8 +17,18 @@ The Native JavaScript for Bootstrap library can be loaded easily via **RequireJS
 // reference the library as dependency
 var bsn = require("bootstrap.native");
 
-// Create a button instance:
+// Create a Button instance:
 var btn = new bsn.Button(element,option);
+```
+
+Additionally, to use V4, you can do the following:
+
+```js
+// reference the V4 version of the library as dependency
+var bsn = require('bootstrap.native/dist/bootstrap-native-v4');
+
+// Create a Carousel instance
+var myCarousel = new bsn.Carousel(element,options);
 ```
 
 ## Custom Builds
@@ -56,13 +66,21 @@ To load the library from CDN, drop one of these lines below before your ending `
 **jsdelivr repository**
 
 ```markup
-<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/bootstrap.native@2.0.15/dist/bootstrap-native-min.js"></script>
+<!-- V3 version -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/bootstrap.native@2.0.15/dist/bootstrap-native.min.js"></script>
+
+<!-- V4 version -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/bootstrap.native@2.0.15/dist/bootstrap-native-v4.min.js"></script>
 ```
 
 **cdnjs repository**
 
 ```markup
+<!-- V3 version -->
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap.native/2.0.15/bootstrap-native.min.js"></script>
+
+<!-- V4 version -->
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap.native/2.0.15/bootstrap-native-v4.min.js"></script>
 ```
 
 Latest releases [come here](https://www.jsdelivr.com/#!bootstrap.native) on jsdelivr and [here](https://cdnjs.com/libraries/bootstrap.native) on cdnjs. Other [CDN links](https://duckduckgo.com/?q=bootstrap+native+cdn) are also available.
@@ -72,7 +90,11 @@ Latest releases [come here](https://www.jsdelivr.com/#!bootstrap.native) on jsde
 If you have to host the library in your project folders, [download the package](https://github.com/thednp/bootstrap.native/archive/master.zip) at Github, unpack it, copy the minified/un-minified file from `dist/` folder into your application's assets folder, then simply drop this line (according to your application assets folders) before your ending `</body>` tag.
 
 ```markup
+<!-- V3 version -->
 <script type="text/javascript" src="../assets/js/bootstrap-native.min.js"></script>
+
+<!-- V4 version -->
+<script type="text/javascript" src="../assets/js/bootstrap-native-v4.min.js"></script>
 ```
 
 The `/lib` folder contains the source for JavaScript components and cannot be used right away, they depend on the utility functions from the `utils.js` file. You need to create a custom build, so check npm/bower section above.
