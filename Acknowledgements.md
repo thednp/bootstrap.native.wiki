@@ -1,3 +1,8 @@
+## V4 version information
+The Native JavaScript for Bootstrap version 4 is identical with the version 3 in terms of usage, options, methods and original events, except that version 4 does not include the **Affix** component, and some **Button** related functionality.
+
+Please note that this library does not require the **[Popper](https://popper.js.org/)** script for **Popover** and **Tooltip** components like the original script does and the additional features from Popper are [not yet implemented](https://github.com/thednp/bootstrap.native/issues/158) into our library.
+
 ## All components are initialized right away
 That's right, all components including **Tooltip** and **Popover** are initialized on load as long as you use properly their DATA API attributes, but **Button** is an exception with its state/text switching function that needs to be invoked manually, like the example shown in the [demo page](http://thednp.github.io/bootstrap.native/#componentButton).
 
