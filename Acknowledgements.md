@@ -3,6 +3,8 @@ The Native JavaScript for Bootstrap version 4 is identical with the version 3 in
 
 Please note that this library does not require the **[Popper](https://popper.js.org/)** script for **Popover** and **Tooltip** components like the original script does and the additional features from Popper are [not yet implemented](https://github.com/thednp/bootstrap.native/issues/158) into our library.
 
+The [demo page for BSN V3](http://thednp.github.io/bootstrap.native/index.html) provides documentation for a general guidance on how to use the library and applies to both versions, except the missing functionality mentioned above.
+
 ## All components are initialized right away
 That's right, all components including **Tooltip** and **Popover** are initialized on load as long as you use properly their DATA API attributes, but **Button** is an exception with its state/text switching function that needs to be invoked manually, like the example shown in the [demo page](http://thednp.github.io/bootstrap.native/#componentButton).
 
