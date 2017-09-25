@@ -1,6 +1,8 @@
 ## What's different with the jQuery plugins?
 Mainly you need to link the BSN library in your site `<body>` and some component public methods may have different names, but stay cool, for each component these details are fully explained.
 
+An important difference however is that the jQuery version will bind events globally and delegate the handlers to elements allowing the plugins to work with later added elements, more details [here](#does-it-work-with-later-added-elements).
+
 ## Does it work with legacy browsers (like IE8)?
 The answer is **YES**, please make sure to check the [browser support](https://github.com/thednp/bootstrap.native/wiki/Browser-support) wiki page for an in depth guide on how to enable legacy browsers to use the library.
 
@@ -17,7 +19,7 @@ The answer is **NO**, however there is a [workaround here](https://github.com/th
 The answer is **YES**, please check [this comment](https://github.com/thednp/bootstrap.native/issues/102#issuecomment-273203567) to learn more about a user's experiment. In addition there is a fork of this library with an interesting implementation called [bs4-custom-elements](https://dgt41.github.io/bs4-custom-elements/) you should definitely check out.
 
 ## Does it work with later added elements?
-The answer is **NO** in most cases. As discussed in [this topic](https://github.com/thednp/bootstrap.native/issues/102), and several other instances ([#62](https://github.com/thednp/bootstrap.native/issues/62), [#60](https://github.com/thednp/bootstrap.native/issues/60)), the event listeners used by the components are not bound to the `document` and delegated to specific elements like jQuery plugins do, rather we took a more performance oriented approach and decided to bind events to elements themselves.
+The answer is **NO** in most cases. As discussed in [this topic](https://github.com/thednp/bootstrap.native/issues/102), and several other instances ([#62](https://github.com/thednp/bootstrap.native/issues/62), [#60](https://github.com/thednp/bootstrap.native/issues/60)), the event listeners used by the components are not bound to the `document` and delegated to specific elements like jQuery plugins do, rather we took a more performance oriented approach and decided to bind events to elements themselves, for performance reasons.
 
 When you add a new element to your page, you need to make sure you initialize it right away:
 
