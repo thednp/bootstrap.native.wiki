@@ -15,6 +15,16 @@ Additionally, all elements that the components target for initialization will st
 ## Namespace 
 This is probably the most important part to be aware of. While the original events like `show.bs.modal` are inline with the original components exactly, some method names might not be the same with the original library.
 
+## Additional styling
+The dismiss **Popover** close button would require some adjustments for perfect looks. Copy this code in your application CSS files.
+
+```stylesheet
+/* styles the close button for the dismissible popovers */
+.popover .close { position: absolute; top: 7px; right: 10px; }
+```
+
+Previous versions of our library required some adjustments for other component, but since the original Bootstrap changed its CSS to work with CSS3 transitions, we also make use of them.
+
 ## Don't use Modernizr or respond.js
 They both make legacy browsers unusable. To target specific browsers, there are plenty of options. With this library you only need to make sure your layout looks consistent in legacy browsers, so you might consider browser specific classes to your HTML document, as [show here](http://www.paulirish.com/2008/conditional-stylesheets-vs-css-hacks-answer-neither/). You don't have to worry about the JavaScript part.
 
