@@ -11,7 +11,9 @@ You can also create custom builds, check the README for more info.
 ```
 
 ## RequireJS, CommonJS
-The Native JavaScript for Bootstrap library can be loaded easily via **RequireJS** or **CommonJS**, so if you are using a module loader, you can also use this library via `require()` as well. Here's how to do it:
+The Native JavaScript for Bootstrap is **UMD** (*Universal Module Definition*) compatible. It will work correctly in **CommonJS** and **AMD** environments, but falls back to exporting to `window` in a normal `<script>` tag environment.
+
+The library can be loaded easily via **RequireJS** or **CommonJS**, so if you are using a module loader, you can also use this library via `require()` as well. Here's how to do it:
 
 ```js
 // reference the library as dependency
@@ -30,6 +32,15 @@ var bsn = require('bootstrap.native/dist/bootstrap-native-v4');
 // Create a Carousel instance
 var myCarousel = new bsn.Carousel(element,options);
 ```
+
+**Important note**: If you are working in a virtual browser environment (i.e. running front-end tests in **NodeJS**), `bootstrap.native` requires both `window` and `document` to be in scope. You will need to use a mock browser.
+
+## Note About the Factory Methods
+
+As mentioned above, the object properties of the exported object, when using `require()`, are actual classes when `document` and `window` are given - in which case we are sure to be facing an actual browser - and if absent, will be factory methods.
+
+So when using `bootstrap.native` inside of a **NodeJS** app, make sure you create a proper Browser-like environment first to avoid unexpected behavior.
+
 
 ## Custom Builds
 
