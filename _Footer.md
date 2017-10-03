@@ -1,0 +1,1 @@
+Was this helpful or you want to [report an error](https://github.com/thednp/bootstrap.native/issues)?
