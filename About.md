@@ -15,4 +15,9 @@ If you forgot to check performance metrics, go ahead (there are lots more out th
 
 If we compare the size of jQuery v1.11.2 + Bootstrap v3.3.5 minified is just about **93Kb** + **36Kb** = `129Kb`. Our library here is (depending on your browser) **4Kb** + **20Kb** = `24Kb`, where **4Kb** is the size of provided polyfill for legacy browsers (IE8+), mostly under **5kb** for most used browsers via polyfill services. This library is only **6.6Kb** gZipped!
 
-This being said, jQuery doesn't make any sense for many of us.
+## Moving forward
+It seems the Bootstrap core developers have given their green light for the creation of a [Bootstrap distribution](https://github.com/twbs/bootstrap/tree/v4-dropdown-without-jquery) that's not dependent on jQuery after all. 
+
+What does this mean for the `bootstrap.native` project? Absolutely nothing to worry about, the project will continue to be maintained by the author and the community for it's unique implementations, lighter size, more flexible and probably better in some ways.
+
+jQuery doesn't make sense after all these years. Finally.
