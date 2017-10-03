@@ -6,6 +6,9 @@ An important difference however is that the jQuery version will bind events glob
 ## Does it work with legacy browsers (like IE8)?
 The answer is **YES**, please make sure to check the [browser support](https://github.com/thednp/bootstrap.native/wiki/Browser-support) wiki page for an in depth guide on how to enable legacy browsers to use the library.
 
+## Does it use DATA API?
+The answer is **YES**, but it's different from the original version. The original version relies on jQuery's `data()` method to store functionality at the node level, while we only use the `data-toggle="dropdown"` or `data-interval="5000"` as a means of elements query and setting component additional options. The jQuery `data()` might be the real answer to the [this question](#does-it-work-with-later-added-elements).
+
 ## Does it support nesting?
 The short answer is **NO**, except the **Dropdown** component. The library does not support this kind of functionality especially for complex components like **Carousel**. The **Tab** or **Collapse** components could work but it wasn't tested or developed with nesting in mind. For components like **Tooltip** and **Popover** it wouldn't make sense.
 
@@ -30,5 +33,7 @@ var myElement = document.getElementById('myElement');
 // initialize with the corresponding component
 var myCarousel = new Carousel(myElement,options);
 ```
+More on jQuery plugins implementation [here](#does-it-use-data-api).
+
 
 More FAQs coming soon..
