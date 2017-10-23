@@ -72,7 +72,7 @@ node build.js --minify --only alert modal
 > *nix users can run `./build.js` as well as `node build.js`.
 
 ## Load from CDN
-To load the library from CDN, drop one of these lines below before your ending `</body>` tag.
+To load the library from CDN, drop one of these lines below before your ending `</body>` tag. With version 2.0.18 you can also link the library in your site `<head>`, so you should check this [tip here](https://github.com/thednp/bootstrap.native/wiki/Acknowledgements#link-the-library-the-right-way).
 
 **jsdelivr repository**
 
@@ -98,7 +98,7 @@ Latest releases [come here](https://www.jsdelivr.com/#!bootstrap.native) on jsde
 
 ## Working locally
 
-If you have to host the library in your project folders, [download the package](https://github.com/thednp/bootstrap.native/archive/master.zip) at Github, unpack it, copy the minified/un-minified file from `dist/` folder into your application's assets folder, then simply drop this line (according to your application assets folders) before your ending `</body>` tag.
+If you have to host the library in your project folders, [download the package](https://github.com/thednp/bootstrap.native/archive/master.zip) at Github, unpack it, copy the minified/un-minified file from `dist/` folder into your application's assets folder, then simply drop this line (according to your application assets folders) before your ending `</body>` tag. You can also link the library in the `<head>`, [check this out](https://github.com/thednp/bootstrap.native/wiki/Acknowledgements#link-the-library-the-right-way).
 
 ```markup
 <!-- V3 version -->
