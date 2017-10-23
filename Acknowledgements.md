@@ -6,15 +6,33 @@ Please note that this library does not require the **[Popper](https://popper.js.
 The [demo page for BSN V3](http://thednp.github.io/bootstrap.native/index.html) provides documentation for a general guidance on how to use the library and applies to both versions, except the missing functionality mentioned above.
 
 ## All components are initialized right away
-That's right, all components including **Tooltip** and **Popover** are initialized on load as long as you use properly their DATA API attributes, but **Button** is an exception with its state/text switching function that needs to be invoked manually, like the example shown in the [demo page](http://thednp.github.io/bootstrap.native/#componentButton).
+That's right, if you include the library in your site `<body>` all components including **Tooltip** and **Popover** are initialized on load as long as you use properly their DATA API attributes, but **Button** is an exception with its state/text switching function that needs to be invoked manually, like the example shown in the [demo page](http://thednp.github.io/bootstrap.native/#componentButton).
 
 ## Use the right files
 The library uses a set of utilities required by the components, like a selector utility, CSS class checking and manipulation or event handling. This is why you cannot use the files in the `/lib` folder right away.
 
 ## Link the library the right way
-The library needs to be linked at the end of your site's `<body>`, in contrast with the original jQuery plugins, for many reasons, in short most of the scripts manipulate the **DOM** when ready, so there is no need to include a `document.ready` like statement or link the script(s) in the `<head>`. 
+Starting with 2.0.18 version, the library allows you to link it in your site `<head>`, but will not automatically initialize components with DATA API, you will have to initialize manually, like so:
 
-We don't do that with native JavaScript unless required by a special occasion.
+**Method 1** - initialize in the `<body>`
+```js
+// initialize all Tab component instances
+document.querySelectorAll('[data-toggle="tab"]').forEach(function(tab){
+  new Tab(tab);
+})
+```
+**Method 2** - initialize in the `<head>`
+```js
+// initialize all Tab component instances
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('[data-toggle="tab"]').forEach(function(tab){
+    new Tab(tab);
+  })
+},false);
+
+```
+
+For performance reasons, the library should be linked at the end of your site's `<body>`, this is to avoid function nesting and we also have clearer code, along with other benefits. 
 
 ## Some features have been dropped
 I personally never found any use of them and/or Bootstrap developers decided to remove them. For instance **Tooltip** and **Popover** don't expose a `destroy()` public method or a `show` option for **Modal** due to the flexibility nature of native JavaScript, but that's fully explained for each component.
