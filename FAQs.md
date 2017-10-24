@@ -1,5 +1,5 @@
 ## What's different with the jQuery plugins?
-Mainly you need to link the BSN library in your site `<body>` and some component public methods may have different names, but stay cool, for each component these details are fully explained.
+Mainly you need to link the BSN library in your site `<body>` in order for DATA API automatic initialization and some component public methods may have different names, but stay cool, for each component these details are fully explained.
 
 An important difference however is that the jQuery version will bind events globally and delegate the handlers to elements allowing the plugins to work with later added elements, more details [here](#does-it-work-with-later-added-elements).
 
