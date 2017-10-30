@@ -1,7 +1,7 @@
 ## V4 version information
 The Native JavaScript for Bootstrap version 4 is identical with the version 3 in terms of usage, options, methods and original events, except that version 4 does not include the **Affix** component, and some **Button** related functionality.
 
-Please note that this library does not require the **[Popper](https://popper.js.org/)** script for **Popover** and **Tooltip** components like the original script does and the additional features from Popper are [not yet implemented](https://github.com/thednp/bootstrap.native/issues/158) into our library.
+Please note that this library does not require the **[Popper](https://popper.js.org/)** script for **Popover** and **Tooltip** components like the original script does and the additional features from **Popper** have been [partially implemented](https://github.com/thednp/bootstrap.native/issues/158) into our library. The functionality was added to both V3 and V4.
 
 The [demo page for BSN V3](http://thednp.github.io/bootstrap.native/index.html) provides documentation for a general guidance on how to use the library and applies to both versions, except the missing functionality mentioned above.
 
