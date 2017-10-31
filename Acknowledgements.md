@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', function(){
 },false);
 
 ```
-The second method might be useful for other events like `turbolinks:loaded` or stuff like AJAX loaded content.
+The second method might be useful for other events like `turbolinks:load` or events triggered by AJAX loading content.
 
 For performance reasons, the library should be linked at the end of your site's `<body>`, this is to avoid function nesting and we also have clearer code, along with other benefits. 
 
