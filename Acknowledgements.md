@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', function(){
 },false);
 
 ```
-The second method might be useful for other events like `turbolinks:load` or events triggered by AJAX loading content.
+The second method might be useful for other events like `turbolinks:load` (details [here](https://stackoverflow.com/questions/46857297/bootstrap-native-does-not-work-with-turbo-links/47033647#47033647)) or events triggered by AJAX loading content.
 
 For performance reasons, the library should be linked at the end of your site's `<body>`, this is to avoid function nesting and we also have clearer code, along with other benefits. 
 
