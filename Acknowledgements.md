@@ -12,6 +12,17 @@ That's right, if you include the library in your site `<body>` all components in
 The library uses a set of utilities required by the components, like a selector utility, CSS class checking and manipulation or event handling. This is why you cannot use the files in the `/lib` folder right away.
 
 ## Link the library the right way
+Starting with 2.0.20 version, the library allows you to link it in your site `<head>` without any additional scripting required. It now exposes an object with various information and utilities you can use, so if you type in `BSN` hit Enter in your console, you get the following object:
+
+```js
+BSN = {
+  version: '2.0.20',
+  initCallback: function(lookup){},
+  supports: [ /* an array with supported components */ ]
+}
+```
+You can now use the `initCallback` in combination with various events, similar to the example below.
+
 Starting with 2.0.18 version, the library allows you to link it in your site `<head>`, but will not automatically initialize components with DATA API, you will have to initialize manually, like so:
 
 **Method 1** - initialize in the `<body>`
