@@ -38,7 +38,7 @@ BSN = {
 You can now use the `initCallback` in combination with various events, like so:
 
 ```js
-document.addEventListener('turbolinks:load', function(){
+document.addEventListener('eventName', function(){
   BSN.initCallback(document.getElementById('myContainer'));
 }, false);
 ```
