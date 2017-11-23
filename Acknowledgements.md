@@ -12,7 +12,21 @@ That's right, if you include the library in your site `<body>` all components in
 The library uses a set of utilities required by the components, like a selector utility, CSS class checking and manipulation or event handling. This is why you cannot use the files in the `/lib` folder right away.
 
 ## Link the library the right way
-Starting with 2.0.20 version, the library allows you to link it in your site `<head>` without any additional scripting required. It now exposes an object with various information and utilities you can use, so if you type in `BSN` hit Enter in your console, you get the following object:
+Starting with 2.0.20 version, the library allows you to link it in your site `<head>` without any additional scripting required. It now exposes an object with various information and utilities you can use, so you might want to [check this out](#some-features-are-even-better).
+
+Starting with 2.0.18 version, the library allows you to link it in your site `<head>`, but will not automatically initialize components with DATA API, you will have to initialize manually.
+
+For performance reasons, the library should be linked at the end of your site's `<body>`, this is to avoid function nesting and we also have clearer code, along with other benefits. 
+
+## Some features have been dropped
+I personally never found any use of them and/or Bootstrap developers decided to remove them. For instance **Tooltip** and **Popover** don't expose a `destroy()` public method or a `show` option for **Modal** due to the flexibility nature of native JavaScript, but that's fully explained for each component.
+
+## Some features are even better
+How about having a `paused` class for **Carousel** when in paused state, or an option to keep a **Dropdown** open as if you would have a form inside, or **Tooltip** and **Popover** automatic (re)positioning without any required option and more. 
+
+Additionally, all elements that the components target for initialization will store the initialization object, giving you full access even for instances when the DATA API was used. EG: `myModalTrigger.Modal`.
+
+Starting with version 2.0.20 if you type in `BSN` and hit Enter in your console, you get the following object:
 
 ```js
 BSN = {
@@ -29,18 +43,6 @@ document.addEventListener('turbolinks:load', function(){
 }, false);
 ```
 You might want to use events like `turbolinks:load` (discussed [here](https://stackoverflow.com/questions/46857297/bootstrap-native-does-not-work-with-turbo-links/47033647#47033647)) or events triggered by AJAX loading content.
-
-Starting with 2.0.18 version, the library allows you to link it in your site `<head>`, but will not automatically initialize components with DATA API, you will have to initialize manually.
-
-For performance reasons, the library should be linked at the end of your site's `<body>`, this is to avoid function nesting and we also have clearer code, along with other benefits. 
-
-## Some features have been dropped
-I personally never found any use of them and/or Bootstrap developers decided to remove them. For instance **Tooltip** and **Popover** don't expose a `destroy()` public method or a `show` option for **Modal** due to the flexibility nature of native JavaScript, but that's fully explained for each component.
-
-## Some features are even better
-How about having a `paused` class for **Carousel** when in paused state, or an option to keep a **Dropdown** open as if you would have a form inside, or **Tooltip** and **Popover** automatic (re)positioning without any required option and more. 
-
-Additionally, all elements that the components target for initialization will store the initialization object, giving you full access even for instances when the DATA API was used. EG: `myModalTrigger.Modal`.
 
 ## Namespace 
 This is probably the most important part to be aware of. While the original events like `show.bs.modal` are inline with the original components exactly, some method names might not be the same with the original library.
