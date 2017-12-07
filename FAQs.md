@@ -1,5 +1,5 @@
 ## What's different with the jQuery plugins?
-Mainly you need to link the BSN library in your site `<body>` in order for DATA API [automatic initialization](https://github.com/thednp/bootstrap.native/wiki/Acknowledgements#link-the-library-the-right-way) and some component public methods may have different names, but stay cool, for each component these details are fully explained.
+Some component public methods may have different names, but stay cool, for each component these details are fully explained. The **Popover** and **Tooltip** components are initialized right away when target elements use proper DATA API.
 
 An important difference however is that the jQuery version will bind events globally and delegate the handlers to elements allowing the plugins to work with later added elements, more details [here](#does-it-work-with-later-added-elements).
 
