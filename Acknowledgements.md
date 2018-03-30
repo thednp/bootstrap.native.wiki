@@ -1,7 +1,7 @@
 ## V4 version information
 The Native JavaScript for Bootstrap version 4 is identical with the version 3 in terms of usage, options, methods and original events, except that version 4 does not include the **Affix** component, and some **Button** related functionality.
 
-Please note that this library does not require the **[Popper](https://popper.js.org/)** script for **Popover** and **Tooltip** components like the original script does and the additional features from **Popper** have been [partially implemented](https://github.com/thednp/bootstrap.native/issues/158) into our library. The functionality was added to both V3 and V4.
+Please note that this library does not require the **[Popper](https://popper.js.org/)** script for **Dropdown**, **Popover** and **Tooltip** components like the original script does and the additional features from **Popper** have been [partially implemented](https://github.com/thednp/bootstrap.native/issues/158) into our library. The functionality was added to both V3 and V4.
 
 The [demo page for BSN V3](http://thednp.github.io/bootstrap.native/index.html) provides documentation for a general guidance on how to use the library and applies to both versions, except the missing functionality mentioned above.
 
@@ -16,13 +16,13 @@ Starting with 2.0.20 version, the library allows you to link it in your site `<h
 
 Starting with 2.0.18 version, the library allows you to link it in your site `<head>`, but will not automatically initialize components with DATA API, you will have to initialize manually.
 
-For performance reasons, the library should be linked at the end of your site's `<body>`, this is to avoid function nesting and we also have clearer code, along with other benefits. 
+For performance reasons, the library should be linked at the end of your site's `<body>`, this is to avoid low page load speed and other problems, along with other benefits. 
 
 ## Some features have been dropped
 I personally never found any use of them and/or Bootstrap developers decided to remove them. For instance **Tooltip** and **Popover** don't expose a `destroy()` public method or a `show` option for **Modal** due to the flexibility nature of native JavaScript, but that's fully explained for each component.
 
 ## Some features are even better
-How about having a `paused` class for **Carousel** when in paused state, or an option to keep a **Dropdown** open as if you would have a form inside, or **Tooltip** and **Popover** automatic (re)positioning without any required option and more. 
+How about having a `paused` class for **Carousel** when in paused state, or an option to keep a **Dropdown** open as if you would have a form inside, or **Tooltip** and **Popover** automatic (re)positioning without any required option and more? Our **Tab** component can do a nice transition when tab contents have different heights, and many more you can learn about these improvements for each component.
 
 Additionally, all elements that the components target for initialization will store the initialization object, giving you full access even for instances when the DATA API was used. EG: `myModalTrigger.Modal`.
 
@@ -55,9 +55,9 @@ The dismiss **Popover** close button would require some adjustments for perfect 
 .popover .close { position: absolute; top: 7px; right: 10px; }
 ```
 
-Previous versions of our library required some adjustments for other component, but since the original Bootstrap changed its CSS to work with CSS3 transitions, we also make use of them.
+Previous versions of our library required some adjustments for some components, but since the original Bootstrap changed to support CSS3 transitions, we also make use of them for **Collapse** and **Tab**.
 
 ## Don't use Modernizr or respond.js
 They both make legacy browsers unusable. To target specific browsers, there are plenty of options. With this library you only need to make sure your layout looks consistent in legacy browsers, so you might consider browser specific classes to your HTML document, as [show here](http://www.paulirish.com/2008/conditional-stylesheets-vs-css-hacks-answer-neither/). You don't have to worry about the JavaScript part.
 
-About that respond.js thing, here is a [2k file of CSS](http://thednp.github.io/bootstrap.native/assets/css/bootstrap-ie8.min.css) to make your site's layout look normal on IE8. CSS is still faster and better in most cases, while the JavaScript will heavily handle the browser's resize event, making it unresponsive and unusable. Open up the [demo page](http://thednp.github.io/bootstrap.native/) on IE8 and let it fly.
+About that respond.js thing, here is a [2k file of CSS](http://thednp.github.io/bootstrap.native/assets/css/bootstrap-ie8.min.css) to make your site's layout look normal on IE8. CSS is still faster and better in ALL cases, while the JavaScript will heavily load the browser's resize event, making it unresponsive and unusable. Open up the [demo page](http://thednp.github.io/bootstrap.native/) on IE8 and let it fly.
