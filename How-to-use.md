@@ -54,7 +54,6 @@ node build.js [--minify] [--ignore=<modules>...|--only=<modules>...]
 
 Options:
   --minify, -m       Minify output                         [boolean] [default: false]
-  --autoInitDataAPI  Automatically initialize the Data API  [boolean] [default: true] 
   --ignore, -i       Omit the given module(s) from the bundle                 [array]
   --only             Only include the given module(s) in the bundle           [array]
   --help             Show help                                              [boolean]
