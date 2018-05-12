@@ -63,11 +63,24 @@ Running without --ignore or --only will compile all the modules.
 Writes to stdout
 ```
 
-A quick usage case could be:
+A quick use case when you pack specific components:
 
 ```
-// include only Alert and Modal
+// include only Alert and Modal for Bootstrap 3
 node build.js --minify --only alert modal
+
+// include only Alert and Modal for Bootstrap 4
+node build-v4.js --minify --only alert modal
+```
+
+Another use case for developers who need control over the initialization, it is possible to exclude `utils-init.js`/`utils-init-v4.js`from the custom build:
+
+```
+// do not include the `initializeDataAPI` into the Bootstrap 3 build
+node build.js --minify --autoInitDataAPI false
+
+// do not include the `initializeDataAPI` into the Bootstrap 4 build
+node build-v4.js --minify --autoInitDataAPI false
 ```
 
 > *nix users can run `./build.js` as well as `node build.js`.
