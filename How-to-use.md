@@ -78,7 +78,7 @@ A quick use case when you pack specific components:
 node build.js --minify --only alert modal
 
 // ignore Alert and Modal for Bootstrap 4
-node build-v4.js --minify --ignore alert modal
+node build.js --bs_version 4 --minify --ignore alert modal
 ```
 
 Another use case for developers who need control over the initialization, it is possible to exclude `utils-init.js`from the custom build:
@@ -88,7 +88,7 @@ Another use case for developers who need control over the initialization, it is 
 node build.js --autoInitDataAPI false
 
 // do not include the `initializeDataAPI` into the Bootstrap 4 build
-node build-v4.js --autoInitDataAPI false
+node build.js --bs_version 4 --autoInitDataAPI false
 ```
 
 An example using all options and aliases:
@@ -98,7 +98,7 @@ An example using all options and aliases:
 node build.js -v 4 -m -i carousel -a false
 
 // do not include the `initializeDataAPI` into the Bootstrap 4 build
-node build-v4.js --autoInitDataAPI false
+node build.js -v 4 --autoInitDataAPI false
 ```
 
 > *nix users can run `./build.js` as well as `node build.js`.
