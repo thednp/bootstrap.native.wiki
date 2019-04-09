@@ -49,38 +49,46 @@ You can make a custom build of `bootstrap.native`, including only the modules yo
 **Usage**:
 
 ```
-$ node build.js --help
-node build.js [--minify] [--ignore=<modules>...|--only=<modules>...]
+$ npm run help // OR node build.js --help
+
+node lib/build.js [--bs_version][--minify][--ignore][--only][--autoInitDataAPI]
 
 Options:
-  --minify, -m       Minify output                         [boolean] [default: false]
-  --autoInitDataAPI  Automatically initialize the Data API  [boolean] [default: true]
-  --ignore, -i       Omit the given module(s) from the bundle                 [array]
-  --only             Only include the given module(s) in the bundle           [array]
-  --help             Show help                                              [boolean]
+  --bs_version, -v       Bootstrap version               [string] [default: "3"]
+  --minify, -m           Minify output                [boolean] [default: false]
+  --ignore, -i           Omit the given module(s)                        [array]
+  --only, -o             Only include the given module(s)                [array]
+  --autoInitDataAPI, -a  Component auto-initialization [boolean] [default: true]
+  --help                 Show help                                     [boolean]
 
 Running without --ignore or --only will compile all the modules.
 Writes to stdout
 ```
 
-A quick use case when you pack specific components:
 
+More internally but good to know, you can change what Bootstrap version to create a bundle for:
+```
+// bundle Bootstrap 4, by default bs_version is 3
+node build.js --bs_version 4
+```
+
+A quick use case when you pack specific components:
 ```
 // include only Alert and Modal for Bootstrap 3
 node build.js --minify --only alert modal
 
-// include only Alert and Modal for Bootstrap 4
-node build-v4.js --minify --only alert modal
+// ignore Alert and Modal for Bootstrap 4
+node build-v4.js --minify --ignore alert modal
 ```
 
-Another use case for developers who need control over the initialization, it is possible to exclude `utils-init.js`/`utils-init-v4.js`from the custom build:
+Another use case for developers who need control over the initialization, it is possible to exclude `utils-init.js`from the custom build:
 
 ```
 // do not include the `initializeDataAPI` into the Bootstrap 3 build
-node build.js --minify --autoInitDataAPI false
+node build.js --autoInitDataAPI false
 
 // do not include the `initializeDataAPI` into the Bootstrap 4 build
-node build-v4.js --minify --autoInitDataAPI false
+node build-v4.js --autoInitDataAPI false
 ```
 
 > *nix users can run `./build.js` as well as `node build.js`.
