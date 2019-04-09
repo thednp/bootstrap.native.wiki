@@ -97,8 +97,8 @@ An example using all options and aliases:
 // create a Bootstrap 4 minified build without auto-initialization and excluding carousel
 node build.js -v 4 -m -i carousel -a false
 
-// do not include the `initializeDataAPI` into the Bootstrap 4 build
-node build.js -v 4 --autoInitDataAPI false
+// create a Bootstrap 4 build without `initializeDataAPI` only with button component 
+node build.js -v 4 -a false -o button
 ```
 
 > *nix users can run `./build.js` as well as `node build.js`.
