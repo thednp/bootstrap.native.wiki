@@ -91,6 +91,16 @@ node build.js --autoInitDataAPI false
 node build-v4.js --autoInitDataAPI false
 ```
 
+An example using all options and aliases:
+
+```
+// create a Bootstrap 4 minified build without auto-initialization and excluding carousel
+node build.js -v 4 -m -i carousel -a false
+
+// do not include the `initializeDataAPI` into the Bootstrap 4 build
+node build-v4.js --autoInitDataAPI false
+```
+
 > *nix users can run `./build.js` as well as `node build.js`.
 
 ## Load from CDN
