@@ -57,7 +57,7 @@ $('#myButton').on('click', function(){
 var myCustomModalINIT = new Modal('#myModal').show();
 
 // I DECLARE THIS TO BE ILLEGAL
-// re-initialize same initialized element to access another method
+// re-initialize same initialized element to access public methods
 // while the same target have been already initialized
 document.getElementById('myButton').addEventListener('click', function(){
   new Modal('#myModal').show();
@@ -65,10 +65,10 @@ document.getElementById('myButton').addEventListener('click', function(){
 // I DECLARE THIS TO BE ILLEGAL
 
 // DO THIS INSTEAD
-// re-initialize same initialized element to access another method
+// just call in the initialization and punch the method
 // we already initialized above, right?
 document.getElementById('myButton').addEventListener('click', function(){
-  myCustomModalINIT.toggle();
+  myCustomModalINIT.show();
 },false)
 // DO THIS INSTEAD
 ```
