@@ -1,3 +1,6 @@
+## Does this library work as a drop-in replacement for the original jQuery plugins?
+If your markup is valid and provides the expected element attributes, the answer is *YES*, however if your application makes use of public methods, or expects the event handlers to behave exactly the same as the original, the answer is *NO* as explained later on this page. You will need to make proper updates to your application scripting in order to connect or access the library's generated objects.
+
 ## What's different with the jQuery plugins?
 Some component public methods may have different names, but stay cool, for each component these details are fully explained. The **Popover** and **Tooltip** components are initialized right away when target elements use proper DATA API, while the original plugins require a manual initialization.
 
