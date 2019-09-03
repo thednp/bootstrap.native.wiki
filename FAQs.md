@@ -10,13 +10,16 @@ An important difference however is that the jQuery version will bind events glob
 The answer is **YES**. Check out this [repository](https://github.com/jonathanfleckenstein/bootstrap.native-loader).
 
 ## Does it work with legacy browsers (like IE8)?
-The answer is **YES**, please make sure to check the [browser support](https://github.com/thednp/bootstrap.native/wiki/Browser-support) wiki page for an in depth guide on how to enable legacy browsers to use the library.
+The answer is **YES**, Bootstrap Native 3 does, however Bootstrap 4 requires IE10+ so please make sure to check the [browser support](https://github.com/thednp/bootstrap.native/wiki/Browser-support) wiki page for an in depth guide on how to enable legacy browsers to use the library.
 
 ## Does it use DATA API?
 The answer is **YES**, but it's different from the original version. The original version relies on jQuery's `data()` method to store functionality at the node level, while we only use the `data-toggle="dropdown"` or `data-interval="5000"` as a means of elements query or setting component options. The jQuery `data()` might be the real answer to the [this question](#does-it-work-with-later-added-elements).
 
 ## Does it support nesting?
 The short answer is **NO**, except the **Dropdown** component. The library does not support this kind of functionality especially for complex components like **Carousel**. The **Tab** or **Collapse** components could work but it wasn't tested or developed with nesting in mind. For components like **Tooltip** and **Popover** it wouldn't make sense.
+
+## Can I use `e.preventDefault()` on custom events?
+The answer is **YES**, starting with version 2.0.28. When you use `e.preventDefault()` for an event like `hide.bs.modal`, the event target will not fade out, but will remain visible and ready for further interactions. However using `e.preventDefault()` on events like `hidden.bs.modal` or `slid.bs.carousel` will produce no effect, since the respective components completed the execution, making it hard to argue the fact that preventing certain tasks could break the application completely.
 
 ## Can I show multiple modal elements simultaneously?
 The answer is **NO**, however you can trigger `show()` for other modal elements from inside modals, closing any visible modal automatically, just as shown in the demos.
