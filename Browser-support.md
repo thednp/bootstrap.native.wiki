@@ -1,8 +1,8 @@
-The components are tested to work nearly perfect in all major browsers, including legacy browsers starting with IE8 (compatibility view OFF). Legacy browsers don't support **CSS3** [transitions](http://caniuse.com/#search=css3) and there is nothing we can/should do about that.
+The BSN V3 components are tested to work nearly perfect in all major browsers, including legacy browsers starting with IE8 (compatibility view OFF). On the other hand BSN V4 requires IE10+ and there is a set of browsers that still require help. Legacy browsers don't support **CSS3** [transitions](http://caniuse.com/#search=css3) and there is nothing we can/should do about that.
 
-However, in order to make legacy browsers comply with today's **HTML5** standards, make sure you include a polyfill that covers most essential **JavaScript API**.
+Now, in order to make legacy browsers comply with today's **HTML5** standards, make sure you include a polyfill that covers most essential **JavaScript API**.
 
-The Native JavaScript for Bootstrap comes with a dedicated **4Kb** polyfill called `polyfill.js`, designed for IE8-IE11. Most of these legacy browsers would require the **polyfill.js** in combination with **HTML5** shims like so:
+The Native JavaScript for Bootstrap comes with a dedicated **4Kb** polyfill called `polyfill.js`, designed for IE8-IE11 and is recommended to be used with both V3 and V4. Most of these legacy browsers would require the **polyfill.js** in combination with **HTML5** shims like so:
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/bootstrap.native@2.0.15/dist/polyfill.min.js"> </script>
