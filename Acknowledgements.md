@@ -26,23 +26,7 @@ How about having a `paused` class for **Carousel** when in paused state, or an o
 
 Additionally, all elements that the components target for initialization will store the initialization object, giving you full access even for instances when the DATA API was used. EG: `myModalTrigger.Modal`.
 
-Starting with version 2.0.20 if you type in `BSN` and hit Enter in your console, you get the following object:
-
-```js
-BSN = {
-  version: '2.0.20',
-  initCallback: function(lookup){},
-  supports: [ /* an array with supported components */ ]
-}
-```
-You can now use the `initCallback` in combination with various events, like so:
-
-```js
-document.addEventListener('eventName', function(){
-  BSN.initCallback(document.getElementById('myContainer'));
-}, false);
-```
-You might want to use events like `turbolinks:load` (discussed [here](https://stackoverflow.com/questions/46857297/bootstrap-native-does-not-work-with-turbo-links/47033647#47033647)) or events triggered by AJAX loading content.
+If your application delivers content dynamically, you surely need to [check this out](https://github.com/thednp/bootstrap.native/wiki/How-to-use#dynamic-content).
 
 ## Namespace 
 This is probably the most important part to be aware of. While the original events like `show.bs.modal` are inline with the original components exactly, some method names might not be the same with the original library.
