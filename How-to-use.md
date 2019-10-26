@@ -141,3 +141,22 @@ If you have to host the library in your project folders, [download the package](
 ```
 
 The `/lib` folder contains the source for JavaScript components and cannot be used right away, they depend on the utility functions from the `utils.js` file. You need to create a custom build, so check npm/bower section above.
+
+## Dynamic Content
+Starting with version 2.0.20 if you type in `BSN` and hit Enter in your console, you get the following object:
+
+```js
+BSN = {
+  version: '2.0.20',
+  initCallback: function(lookup){},
+  supports: [ /* an array with supported components */ ]
+}
+```
+You can now use the `initCallback` in combination with various events, like so:
+
+```js
+document.addEventListener('eventName', function(){
+  BSN.initCallback(document.getElementById('myContainer'));
+}, false);
+```
+You might want to use events like `turbolinks:load` (discussed [here](https://stackoverflow.com/questions/46857297/bootstrap-native-does-not-work-with-turbo-links/47033647#47033647)) or events triggered by AJAX loading content.
