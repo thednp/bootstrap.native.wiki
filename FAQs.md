@@ -47,40 +47,6 @@ var myCarousel = new Carousel(myElement,options);
 ```
 More on jQuery plugins implementation [here](#does-it-use-data-api).
 
-## Does it support jQuery style instance hooks?
-Absolutely **NOT**. I declare this to be illegal, we're working with native JavaScript and not jQuery!! What I mean is this:
-
-```js
-// jQuery initialize and access public method
-$('#myModal').modal('show');
-
-// re-initialize and access public method
-$('#myButton').on('click', function(){
-  $('#myModal').modal('show');
-})
-
-// native JavaScript initialize and access public method
-var myCustomModalINIT = new Modal('#myModal').show();
-
-// I DECLARE THIS TO BE ILLEGAL
-// re-initialize same initialized element to access public methods
-// while the same target have been already initialized
-document.getElementById('myButton').addEventListener('click', function(){
-  new Modal('#myModal').show();
-},false)
-// I DECLARE THIS TO BE ILLEGAL
-
-// DO THIS INSTEAD
-// just call in the initialization and punch the method
-// we already initialized above, right?
-document.getElementById('myButton').addEventListener('click', function(){
-  myCustomModalINIT.show();
-},false)
-// DO THIS INSTEAD
-```
-This is a simple example to explain that a number of factors such as function nesting, context of `this`, inaccuracy of the `setTimeout` function, the browser memory allocation algorithm, the component prototype structure and other factors can, in some cases, brake the basic functionality and renders more complex components like **Modal** unusable. With other words, making our library mimic the original jQuery functionality would require a large amount of unnecessary coding, largely because we already provide tools to enable a modern workflow for your application.
-
-This is mainly because developers in transition to native JavaScript believe that jQuery is the reinvented wheel and expect the native JavaScript components behave the same, and that is the illegality. In [this issue report](https://github.com/thednp/bootstrap.native/issues/281) we have the perfect example showcased.
 
 # Does it run Crysis?
 I don't know.
