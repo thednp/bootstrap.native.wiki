@@ -7,12 +7,12 @@ var myModal = new BSN.Modal('[data-toggle="modal"]', options);
 ```
 
 ## npm
-This package can be installed using npm or Bower by using either of the commands below. You'll then be able to use the assets from the provided directory.
+This package can be installed using npm by using the command below. You'll then be able to use the components from the `src/components` folder.
 
 ```
 $ npm install --save bootstrap.native
 ```
-You can also create custom builds, check the README for more info.
+You can also create custom builds, check the [guide below](#custom-builds) for more info.
 
 ## RequireJS, CommonJS
 The Native JavaScript for Bootstrap is compatible with anything you want to build for, thanks to its ES6/ES7 sources and tools like [rollup](https://github.com/rollup/rollup). It will work correctly in **CommonJS** and **AMD** environments, but falls back to exporting to `window` in a normal `<script>` tag environment.
