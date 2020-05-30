@@ -2,24 +2,27 @@
 If your markup is valid and provides the expected element attributes, the answer is *YES*, however if your application makes use of public methods, or expects the event handlers to behave exactly the same as the original, the answer is *NO* as explained later on this page. You will need to make proper updates to your application scripting in order to connect or access the library's generated objects.
 
 ## What's different with the jQuery plugins?
-Some component public methods may have different names, but stay cool, for each component these details are fully explained. The **Popover** and **Tooltip** components are initialized right away when target elements use proper DATA API, while the original plugins require a manual initialization.
+Some component public methods may have different names, but stay cool, for each component these details are fully explained. The **Popover** and **Tooltip** components are initialized automatically when target elements use proper DATA API attributes, while the original plugins require a manual initialization.
 
 An important difference however is that the jQuery version will bind events globally and delegate the handlers to elements allowing the plugins to work with later added elements, more details [here](#does-it-work-with-later-added-elements).
 
 # Does it work with Webpack?
 The answer is **YES**. Check out this [repository](https://github.com/jonathanfleckenstein/bootstrap.native-loader).
 
-## Does it work with legacy browsers (like IE8)?
-The answer is **YES**, Bootstrap Native 3 does, however Bootstrap 4 requires IE10+ so please make sure to check the [browser support](https://github.com/thednp/bootstrap.native/wiki/Browser-support) wiki page for an in depth guide on how to enable legacy browsers to use the library.
+## Does it work with legacy browsers?
+The answer is **YES**, Bootstrap Native is now compatible IE10+ so please make sure to check the [browser support](https://github.com/thednp/bootstrap.native/wiki/Browser-support) wiki page for an in depth guide on how to enable legacy browsers to use the library.
 
 ## Does it use DATA API?
-The answer is **YES**, but it's different from the original version. The original version relies on jQuery's `data()` method to store functionality at the node level, while we only use the `data-toggle="dropdown"` or `data-interval="5000"` as a means of elements query or setting component options. The jQuery `data()` might be the real answer to the [this question](#does-it-work-with-later-added-elements).
+The answer is **YES**, but it's different from the original version. The original version relies on jQuery's `data()` method to store functionality at the node level, while we only use the `data-toggle="dropdown"` or `data-interval="5000"` as a means of elements query or setting component options.
 
 ## Does it support nesting?
-The short answer is **NO**, except the **Dropdown** component. The library does not support this kind of functionality especially for complex components like **Carousel**. The **Tab** or **Collapse** components could work but it wasn't tested or developed with nesting in mind. For components like **Tooltip** and **Popover** it wouldn't make sense.
+The short answer is **NO**. The library does not support this kind of functionality especially for complex components like **Carousel**. The **Dropdown** supports it and is also showcased on the demo, while others like **Tab** or **Collapse** components might work but it wasn't tested or developed with nesting in mind. For components like **Tooltip** and **Popover** it wouldn't make sense.
+
+## Can I re-initialize on targets already initialized?
+The answer is **YES**. Some components like **Carousel** or **Modal** even have a special handling to allow you to call `.dispose()` or `new BSN.Modal('#target').show()`, just to call the instance method.
 
 ## Can I use `e.preventDefault()` on custom events?
-The answer is **YES**, starting with version 2.0.28. When you use `e.preventDefault()` for an event like `hide.bs.modal`, the event target will not fade out, but will remain visible and ready for further interactions. However using `e.preventDefault()` on events like `hidden.bs.modal` or `slid.bs.carousel` will produce no effect, since the respective components completed the execution, making it hard to argue the fact that preventing certain tasks could break the application completely.
+The answer is **YES**. When you use `e.preventDefault()` for an event like `hide.bs.modal`, the event target will not fade out, but will remain visible and ready for further interactions. However using `e.preventDefault()` on events like `hidden.bs.modal` or `slid.bs.carousel` will produce no effect, since the respective components completed the execution, making it hard to argue the fact that preventing certain tasks could break the application completely.
 
 ## Can I show multiple modal elements simultaneously?
 The answer is **NO**, however you can trigger `show()` for other modal elements from inside modals, closing any visible modal automatically, just as shown in the demos.
