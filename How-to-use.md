@@ -1,36 +1,30 @@
-## npm, Bower
+** Basic example
+You've loaded the library and you're ready to go:
+
+```js
+// your script
+var myModal = new BSN.Modal('[data-toggle="modal"]', options);
+```
+
+## npm
 This package can be installed using npm or Bower by using either of the commands below. You'll then be able to use the assets from the provided directory.
 
 ```
-# Via bower:
-$ bower install --save bootstrap.native
-
-# Via NPM:
 $ npm install --save bootstrap.native
-You can also create custom builds, check the README for more info.
 ```
+You can also create custom builds, check the README for more info.
 
 ## RequireJS, CommonJS
-The Native JavaScript for Bootstrap is **UMD** (*Universal Module Definition*) compatible. It will work correctly in **CommonJS** and **AMD** environments, but falls back to exporting to `window` in a normal `<script>` tag environment.
+The Native JavaScript for Bootstrap is compatible with anything you want to build for, thanks to its ES6/ES7 sources and tools like [rollup](https://github.com/rollup/rollup). It will work correctly in **CommonJS** and **AMD** environments, but falls back to exporting to `window` in a normal `<script>` tag environment.
 
 The library can be loaded easily via **RequireJS** or **CommonJS**, so if you are using a module loader, you can also use this library via `require()` as well. Here's how to do it:
 
 ```js
 // reference the library as dependency
-var bsn = require("bootstrap.native");
+var BSN = require("bootstrap.native");
 
 // Create a Button instance:
-var btn = new bsn.Button(element,option);
-```
-
-Additionally, to use V4, you can do the following:
-
-```js
-// reference the V4 version of the library as dependency
-var bsn = require('bootstrap.native/dist/bootstrap-native-v4');
-
-// Create a Carousel instance
-var myCarousel = new bsn.Carousel(element,options);
+var btn = new BSN.Button(element,option);
 ```
 
 **Important note**: If you are working in a virtual browser environment (i.e. running front-end tests in **NodeJS**), `bootstrap.native` requires both `window` and `document` to be in scope. You will need to use a mock browser.
@@ -44,86 +38,64 @@ So when using `bootstrap.native` inside of a **NodeJS** app, make sure you creat
 
 ## Custom Builds
 
-You can make a custom build of `bootstrap.native`, including only the modules you need, by using the `build.js` and `build-v4.js` scripts.
+You can make a custom build of `bootstrap.native`, including only the components you need, by using the build scripts.
 
-**Usage**:
+### Usage
 
-```
-$ npm run help // OR node build.js --help
+* create a new file `path-to-BSN/src/index-custom.js`
+* drop this code, see `/src/index.js` and `/src/util/init.js` for a full reference:
 
-node lib/build.js [--bs_version][--minify][--ignore][--only][--autoInitDataAPI]
+```js
+import {initCallback,removeDataAPI} from './util/callbacks.js'  // OPTIONAL if you use your own init scripting
+import {componentsInit} from './util/globals.js' // OPTIONAL if you use your own init scripting
+import {version as Version} from './../package.json'
+import { one } from 'shorter.js'
 
-Options:
-  --bs_version, -v       Bootstrap version               [string] [default: "3"]
-  --minify, -m           Minify output                [boolean] [default: false]
-  --ignore, -i           Omit the given module(s)                        [array]
-  --only, -o             Only include the given module(s)                [array]
-  --autoInitDataAPI, -a  Component auto-initialization [boolean] [default: true]
-  --help                 Show help                                     [boolean]
+import Alert from './components/alert-native.js'
+// add more components you need HERE
 
-Running without --ignore or --only will compile all the modules.
-Writes to stdout
-```
+// OPTIONAL if you use your own init scripting
+componentsInit.Alert = [ Alert, '[data-dismiss="alert"]']  
+// add other components similarly here
 
+// bulk initialize all components
+// OPTIONAL if you use your own init scripting
+document.body ? initCallback() : one( document, 'DOMContentLoaded', initCallback );  
 
-More internally but good to know, you can change what Bootstrap version to create a bundle for:
-```
-// bundle Bootstrap 4, by default bs_version is 3
-node build.js --bs_version 4
-```
+export default {
+  Alert,
 
-A quick use case when you pack specific components:
-```
-// include only Alert and Modal for Bootstrap 3
-node build.js --minify --only alert modal
-
-// ignore Alert and Modal for Bootstrap 4
-node build.js --bs_version 4 --minify --ignore alert modal
+  initCallback, // OPTIONAL if you use your own init scripting
+  removeDataAPI, // OPTIONAL if you use your own init scripting
+  componentsInit, // OPTIONAL if you use your own init scripting
+  Version // OPTIONAL as well
+}
 ```
 
-Another use case for developers who need control over the initialization, it is possible to exclude `utils-init.js`from the custom build:
-
+* Next you can run the following CLI command, in the `/trunk` folder:
 ```
-// do not include the `initializeDataAPI` into the Bootstrap 3 build
-node build.js --autoInitDataAPI false
-
-// do not include the `initializeDataAPI` into the Bootstrap 4 build
-node build.js --bs_version 4 --autoInitDataAPI false
+npm run custom INPUTFILE:src/index-custom.js,OUTPUTFILE:dist/bootstrap-native-custom.js,MIN:false,FORMAT:cjs
 ```
 
-An example using all options and aliases:
-
-```
-// create a Bootstrap 4 minified build without auto-initialization and excluding carousel
-node build.js -v 4 -m -i carousel -a false
-
-// create a Bootstrap 4 build without `initializeDataAPI` only with button component 
-node build.js -v 4 -a false -o button
-```
-
-> *nix users can run `./build.js` as well as `node build.js`.
+### Build Options
+* `INPUTFILE` - allows you to specify the source file path
+* `OUTPUTFILE` - allows you to specify the output file path
+* `MIN` - when **true**, it will compress the output 
+* `FORMAT` - *umd|cjs|esm* and any format you specify or configure your rollup for
 
 ## Load from CDN
-To load the library from CDN, drop one of these lines below before your ending `</body>` tag. With version 2.0.18 you can also link the library in your site `<head>`, so you should check this [tip here](https://github.com/thednp/bootstrap.native/wiki/Acknowledgements#link-the-library-the-right-way).
+To load the library from CDN, drop one of these lines below before your ending `<head>` or `</body>` tag.
 
 **jsdelivr repository**
 
 ```markup
-<!-- V3 version -->
-<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/bootstrap.native@2.0.27/dist/bootstrap-native.min.js"></script>
-
-<!-- V4 version -->
-<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/bootstrap.native@2.0.27/dist/bootstrap-native-v4.min.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/bootstrap.native@3.0.0/dist/bootstrap-native.min.js"></script>
 ```
 
 **cdnjs repository**
 
 ```markup
-<!-- V3 version -->
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap.native/2.0.27/bootstrap-native.min.js"></script>
-
-<!-- V4 version -->
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap.native/2.0.27/bootstrap-native-v4.min.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap.native/3.0.0/bootstrap-native.min.js"></script>
 ```
 
 Latest releases [come here](https://www.jsdelivr.com/#!bootstrap.native) on jsdelivr and [here](https://cdnjs.com/libraries/bootstrap.native) on cdnjs. Other [CDN links](https://duckduckgo.com/?q=bootstrap+native+cdn) are also available.
@@ -133,21 +105,28 @@ Latest releases [come here](https://www.jsdelivr.com/#!bootstrap.native) on jsde
 If you have to host the library in your project folders, [download the package](https://github.com/thednp/bootstrap.native/archive/master.zip) at Github, unpack it, copy the minified/un-minified file from `dist/` folder into your application's assets folder, then simply drop this line (according to your application assets folders) before your ending `</body>` tag. You can also link the library in the `<head>`, [check this out](https://github.com/thednp/bootstrap.native/wiki/Acknowledgements#link-the-library-the-right-way).
 
 ```markup
-<!-- V3 version -->
 <script type="text/javascript" src="../assets/js/bootstrap-native.min.js"></script>
-
-<!-- V4 version -->
-<script type="text/javascript" src="../assets/js/bootstrap-native-v4.min.js"></script>
 ```
 
-The `/lib` folder contains the source for JavaScript components and cannot be used right away, they depend on the utility functions from the `utils.js` file. You need to create a custom build, so check npm/bower section above.
+The `/src` folder contains the ES6/ES7 JavaScript sources for components and cannot be used right away, except select modern browsers can load them as modules.
 
 ## Dynamic Content
-Starting with version 2.0.20 if you type in `BSN` and hit Enter in your console, you get the following object:
+Go the the [demo page](https://thednp.github.io/bootstrap.native/), open the console and type in `BSN` and hit Enter, you get the following object:
 
 ```js
 BSN = {
-  version: '2.0.20',
+  Alert,
+  Button,
+  Carousel,
+  Collapse,
+  Dropdown,
+  Modal,
+  Popover,
+  ScrollSpy,
+  Tab,
+  Toast,
+  Tooltip,
+  version: '3.x',
   initCallback: function(lookup){},
   supports: [ /* an array with supported components */ ]
 }
