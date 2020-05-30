@@ -1,4 +1,4 @@
-** Basic example
+## Basic example
 You've loaded the library and you're ready to go:
 
 ```js
