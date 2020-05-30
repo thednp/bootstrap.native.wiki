@@ -46,7 +46,7 @@ When you add a new element to your page, you need to make sure you initialize it
 var myElement = document.getElementById('myElement');
 
 // initialize with the corresponding component
-var myCarousel = new Carousel(myElement,options);
+var myCarousel = new BSN.Carousel(myElement,options);
 ```
 More on jQuery plugins implementation [here](#does-it-use-data-api).
 
