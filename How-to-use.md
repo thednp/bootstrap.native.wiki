@@ -46,7 +46,7 @@ import Button from 'bootstrap.native/src/components/button-native.js'
 
 let myBtnInit = new Button('#myBtnID');
 ```
-*Notice the notation, we're not using `new BSN.Button()` in this case.
+*Notice the notation, we're not using `new BSN.Button()` in this case.*
 
 
 ## npm
