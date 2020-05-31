@@ -1,10 +1,53 @@
-## Basic example
+## Load from CDN
+To load the library from CDN, drop one of these lines below before your ending `<head>` or `</body>` tag.
+
+**jsdelivr repository**
+
+```markup
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/bootstrap.native@3.0.0/dist/bootstrap-native.min.js"></script>
+```
+
+**cdnjs repository** 
+
+```markup
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap.native/3.0.0/bootstrap-native.min.js"></script>
+```
+
+Latest releases [come here](https://www.jsdelivr.com/#!bootstrap.native) on jsdelivr and [here](https://cdnjs.com/libraries/bootstrap.native) on cdnjs. Other [CDN links](https://duckduckgo.com/?q=bootstrap+native+cdn) are also available.
+
+## Working locally
+
+If you have to host the library in your project folders, [download the package](https://github.com/thednp/bootstrap.native/archive/master.zip) at Github, unpack it, copy the minified/un-minified file from `dist/` folder into your application's assets folder, then simply drop this line (according to your application assets folders) before your ending `</body>` tag. You can also link the library in the `<head>`, [check this out](https://github.com/thednp/bootstrap.native/wiki/Acknowledgements#link-the-library-the-right-way).
+
+```markup
+<script type="text/javascript" src="../assets/js/bootstrap-native.min.js"></script>
+```
+
+The `/src` folder contains the ES6/ES7 JavaScript components and cannot be used right away, except select modern browsers can load them as modules or other ES6/ES7 applications.
+
+## ES5 Basic example
 You've loaded the library and you're ready to go:
 
 ```js
 // your script
 var myModal = new BSN.Modal('[data-toggle="modal"]', options);
 ```
+
+## ES6/ES7 Basic Example
+You can import the entire library into your application and roll it out:
+```js
+import BSN from 'bootstrap.native'
+
+let myBtnInit = new BSN.Button('#myBtnID');
+```
+Alternatively you can import only the components you want to use:
+```js
+import Button from 'bootstrap.native/src/components/button-native.js'
+
+let myBtnInit = new Button('#myBtnID');
+```
+*Notice the notation, we're not using `new BSN.Button()` in this case.
+
 
 ## npm
 This package can be installed using npm by using the command below. You'll then be able to use the components from the `src/components` folder.
@@ -13,6 +56,7 @@ This package can be installed using npm by using the command below. You'll then 
 $ npm install --save bootstrap.native
 ```
 You can also create custom builds, check the [guide below](#custom-builds) for more info.
+
 
 ## RequireJS, CommonJS
 The Native JavaScript for Bootstrap is compatible with anything you want to build for, thanks to its ES6/ES7 sources and tools like [rollup](https://github.com/rollup/rollup). It will work correctly in **CommonJS** and **AMD** environments, but falls back to exporting to `window` in a normal `<script>` tag environment.
@@ -28,12 +72,6 @@ var btn = new BSN.Button(element,option);
 ```
 
 **Important note**: If you are working in a virtual browser environment (i.e. running front-end tests in **NodeJS**), `bootstrap.native` requires both `window` and `document` to be in scope. You will need to use a mock browser.
-
-## Note About the Factory Methods
-
-As mentioned above, the object properties of the exported object, when using `require()`, are actual classes when `document` and `window` are given - in which case we are sure to be facing an actual browser - and if absent, will be factory methods.
-
-So when using `bootstrap.native` inside of a **NodeJS** app, make sure you create a proper Browser-like environment first to avoid unexpected behavior.
 
 
 ## Custom Builds
@@ -83,33 +121,6 @@ npm run custom INPUTFILE:src/index-custom.js,OUTPUTFILE:dist/bootstrap-native-cu
 * `MIN` - when **true**, it will compress the output 
 * `FORMAT` - *umd|cjs|esm* and any format you specify or configure your rollup for
 
-## Load from CDN
-To load the library from CDN, drop one of these lines below before your ending `<head>` or `</body>` tag.
-
-**jsdelivr repository**
-
-```markup
-<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/bootstrap.native@3.0.0/dist/bootstrap-native.min.js"></script>
-```
-
-**cdnjs repository** 
-
-```markup
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap.native/3.0.0/bootstrap-native.min.js"></script>
-```
-
-Latest releases [come here](https://www.jsdelivr.com/#!bootstrap.native) on jsdelivr and [here](https://cdnjs.com/libraries/bootstrap.native) on cdnjs. Other [CDN links](https://duckduckgo.com/?q=bootstrap+native+cdn) are also available.
-
-## Working locally
-
-If you have to host the library in your project folders, [download the package](https://github.com/thednp/bootstrap.native/archive/master.zip) at Github, unpack it, copy the minified/un-minified file from `dist/` folder into your application's assets folder, then simply drop this line (according to your application assets folders) before your ending `</body>` tag. You can also link the library in the `<head>`, [check this out](https://github.com/thednp/bootstrap.native/wiki/Acknowledgements#link-the-library-the-right-way).
-
-```markup
-<script type="text/javascript" src="../assets/js/bootstrap-native.min.js"></script>
-```
-
-The `/src` folder contains the ES6/ES7 JavaScript sources for components and cannot be used right away, except select modern browsers can load them as modules.
-
 ## Dynamic Content
 Go the the [demo page](https://thednp.github.io/bootstrap.native/), open the console and type in `BSN` and hit Enter, you get the following object:
 
@@ -139,3 +150,10 @@ document.addEventListener('eventName', function(){
 }, false);
 ```
 You might want to use events like `turbolinks:load` (discussed [here](https://stackoverflow.com/questions/46857297/bootstrap-native-does-not-work-with-turbo-links/47033647#47033647)) or events triggered by AJAX loading content.
+
+
+## Note About the Factory Methods
+
+As mentioned before, the object properties of the exported object, when using `require()`, are actual classes when `document` and `window` are given - in which case we are sure to be facing an actual browser - and if absent, will be factory methods.
+
+So when using `bootstrap.native` inside of a **NodeJS** app, make sure you create a proper Browser-like environment first to avoid unexpected behavior.
