@@ -1,4 +1,4 @@
-### How To Direct Links
+**How To Direct Links**
 * [CDN Links](https://github.com/thednp/bootstrap.native/wiki/How-to-use#load-from-cdn)
 * [Locally Hosted](https://github.com/thednp/bootstrap.native/wiki/How-to-use#working-locally)
 * [ES5 Example](https://github.com/thednp/bootstrap.native/wiki/How-to-use#es5-basic-example)
