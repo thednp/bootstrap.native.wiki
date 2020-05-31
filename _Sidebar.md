@@ -1,5 +1,0 @@
-* [Acknowledgements](/thednp/bootstrap.native/wiki/Acknowledgements)
-* [How to use](/thednp/bootstrap.native/wiki/How-to-use)
-* [FAQs](https://github.com/thednp/bootstrap.native/wiki/FAQs)
-* [Browser support](/thednp/bootstrap.native/wiki/Browser-support)
-* [About](/thednp/bootstrap.native/wiki/About)
