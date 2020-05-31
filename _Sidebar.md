@@ -4,7 +4,7 @@
 * [ES5 Example](#es5-basic-example)
 * [ES6 Example](#es6es7-basic-example)
 * [npm](#npm)
-* [RequireJS/CommonJS](#requirejs-commonjs)
 * [Custom Builds](#custom-builds)
+* [RequireJS/CommonJS](#requirejs-commonjs)
 * [Dynamic Content](#dynamic-content)
 * [Factory Methods](#note-about-the-factory-methods)
