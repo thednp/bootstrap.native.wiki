@@ -16,7 +16,8 @@ For instance we don't have a `show` option for **Modal** due to the flexibility 
 ## Some features are even better
 How about having a `paused` class for **Carousel** when in paused state, or an option to keep a **Dropdown** open as if you would have a form inside, or **Tooltip** and **Popover** automatic (re)positioning without any required option or third party scripts. Our **Tab** component can do a nice transition when tab contents have different heights, and many more you can learn about these improvements for each component.
 
-Additionally, all elements that the components target for initialization will store the initialization object, giving you full access even for instances when the DATA API was used. EG: `myModalTrigger.Modal`.
+Additionally, all elements that the components target for initialization will store the initialization object, giving you full access even for instances when the DATA API was used.
+EG: `myModalTrigger.Modal`.
 
 If your application delivers content dynamically, you surely need to [check this out](https://github.com/thednp/bootstrap.native/wiki/How-to-use#dynamic-content).
 
