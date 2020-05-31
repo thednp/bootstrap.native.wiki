@@ -57,23 +57,6 @@ $ npm install --save bootstrap.native
 ```
 You can also create custom builds, check the [guide below](#custom-builds) for more info.
 
-
-## RequireJS, CommonJS
-The Native JavaScript for Bootstrap is compatible with anything you want to build for, thanks to its ES6/ES7 sources and tools like [rollup](https://github.com/rollup/rollup). It will work correctly in **CommonJS** and **AMD** environments, but falls back to exporting to `window` in a normal `<script>` tag environment.
-
-The library can be loaded easily via **RequireJS** or **CommonJS**, so if you are using a module loader, you can also use this library via `require()` as well. Here's how to do it:
-
-```js
-// reference the library as dependency
-var BSN = require("bootstrap.native");
-
-// Create a Button instance:
-var btn = new BSN.Button(element,option);
-```
-
-**Important note**: If you are working in a virtual browser environment (i.e. running front-end tests in **NodeJS**), `bootstrap.native` requires both `window` and `document` to be in scope. You will need to use a mock browser.
-
-
 ## Custom Builds
 
 You can make a custom build of `bootstrap.native`, including only the components you need, by using the build scripts.
@@ -150,6 +133,22 @@ document.addEventListener('eventName', function(){
 }, false);
 ```
 You might want to use events like `turbolinks:load` (discussed [here](https://stackoverflow.com/questions/46857297/bootstrap-native-does-not-work-with-turbo-links/47033647#47033647)) or events triggered by AJAX loading content.
+
+
+## RequireJS, CommonJS
+The Native JavaScript for Bootstrap is compatible with anything you want to build for, thanks to its ES6/ES7 sources and tools like [rollup](https://github.com/rollup/rollup). It will work correctly in **CommonJS** and **AMD** environments, but falls back to exporting to `window` in a normal `<script>` tag environment.
+
+The library can be loaded easily via **RequireJS** or **CommonJS**, so if you are using a module loader, you can also use this library via `require()` as well. Here's how to do it:
+
+```js
+// reference the library as dependency
+var BSN = require("bootstrap.native");
+
+// Create a Button instance:
+var btn = new BSN.Button(element,option);
+```
+
+**Important note**: If you are working in a virtual browser environment (i.e. running front-end tests in **NodeJS**), `bootstrap.native` requires both `window` and `document` to be in scope. You will need to use a mock browser.
 
 
 ## Note About the Factory Methods
