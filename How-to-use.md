@@ -92,7 +92,7 @@ To load the library from CDN, drop one of these lines below before your ending `
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/bootstrap.native@3.0.0/dist/bootstrap-native.min.js"></script>
 ```
 
-**cdnjs repository**
+**cdnjs repository** 
 
 ```markup
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap.native/3.0.0/bootstrap-native.min.js"></script>
