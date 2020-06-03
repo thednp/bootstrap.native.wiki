@@ -134,14 +134,13 @@ document.addEventListener('eventName', function(){
 ```
 You might want to use events like `turbolinks:load` (discussed [here](https://stackoverflow.com/questions/46857297/bootstrap-native-does-not-work-with-turbo-links/47033647#47033647)) or events triggered by AJAX loading content.
 
-In other cases you may want to remove components from your elements, there is another callback [removeDataAPI](https://github.com/thednp/bootstrap.native/blob/master/src/util/callbacks.js#L17-L25) (not exported to global by default, but you can include it in own custom builds)
+In other cases you may want to remove components from your elements, there is another callback [removeDataAPI](https://github.com/thednp/bootstrap.native/blob/master/src/util/callbacks.js#L17-L25) (not exported to global by default, but you can easily include it in own [custom builds](#custom-builds)).
 
 ```javascript
 document.addEventListener('eventName', function(){
   BSN.removeDataAPI(document.getElementById('myContainer'));
 }, false);
 ```
-
 
 ## RequireJS, CommonJS
 The Native JavaScript for Bootstrap is compatible with anything you want to build for, thanks to its ES6/ES7 sources and tools like [rollup](https://github.com/rollup/rollup). It will work correctly in **CommonJS** and **AMD** environments, but falls back to exporting to `window` in a normal `<script>` tag environment.
