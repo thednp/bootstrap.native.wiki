@@ -127,12 +127,20 @@ BSN = {
 ```
 You can now use the `initCallback` in combination with various events, like so:
 
-```js
+```javascript
 document.addEventListener('eventName', function(){
   BSN.initCallback(document.getElementById('myContainer'));
 }, false);
 ```
 You might want to use events like `turbolinks:load` (discussed [here](https://stackoverflow.com/questions/46857297/bootstrap-native-does-not-work-with-turbo-links/47033647#47033647)) or events triggered by AJAX loading content.
+
+In other cases you may want to remove components from your elements, there is another callback [removeDataAPI](https://github.com/thednp/bootstrap.native/blob/master/src/util/callbacks.js#L17-L25) (not exported to global by default, but you can include it in own custom builds)
+
+```javascript
+document.addEventListener('eventName', function(){
+  BSN.removeDataAPI(document.getElementById('myContainer'));
+}, false);
+```
 
 
 ## RequireJS, CommonJS
