@@ -36,7 +36,7 @@ var myModal = new BSN.Modal('[data-toggle="modal"]', options);
 ## ES6/ES7 Basic Example
 You can import the entire library into your application and roll it out:
 ```js
-import BSN from 'bootstrap.native'
+import BSN from "/bootstrap.native/dist/bootstrap-native.esm.min.js";
 
 let myBtnInit = new BSN.Button('#myBtnID');
 ```
