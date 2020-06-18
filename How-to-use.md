@@ -40,18 +40,22 @@ import BSN from "/bootstrap.native/dist/bootstrap-native.esm.min.js";
 
 let myBtnInit = new BSN.Button('#myBtnID');
 ```
-Alternatively you can build ES6 modules of individual components, and then import only the components you want to use:
-
-```
-npm run custom INPUTFILE:src/components/button.js,OUTPUTFILE:dist/button.esm.js,MIN:false,FORMAT:esm
-```
+Alternatively you can use individual components as modules:
 
 ```js
-import Button from './bootstrap.native/dist/button.esm.js'
+import Button from './bootstrap.native/dist/components/button-native.esm.js'
 
 let myBtnInit = new Button('#myBtnID');
 ```
-*Notice the notation, we're not using `new BSN.Button()` in this case.*
+OR CommonJS/UMD
+
+```js
+var Button = require("bootstrap.native/dist/components/button-native.js");
+
+var myBtnInit = new Button('#myBtnID');
+```
+
+*Notice the notation, we're not using `new BSN.Button()` in these case.*
 
 
 ## npm
