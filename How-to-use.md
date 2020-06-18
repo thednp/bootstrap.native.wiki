@@ -47,13 +47,6 @@ import Button from './bootstrap.native/dist/components/button-native.esm.js'
 
 let myBtnInit = new Button('#myBtnID');
 ```
-OR CommonJS/UMD
-
-```js
-var Button = require("bootstrap.native/dist/components/button-native.js");
-
-var myBtnInit = new Button('#myBtnID');
-```
 
 *Notice the notation, we're not using `new BSN.Button()` in these case.*
 
@@ -76,10 +69,11 @@ You can make a custom build of `bootstrap.native`, including only the components
 * drop this code, see `/src/index.js` and `/src/util/init.js` for a full reference:
 
 ```js
-import {initCallback,removeDataAPI} from './util/callbacks.js'  // OPTIONAL if you use your own init scripting
-import {componentsInit} from './util/globals.js' // OPTIONAL if you use your own init scripting
+import initCallback from './util/initCallback.js'  // OPTIONAL if you use your own init scripting
+import removeDataAPI from './util/removeDataAPI.js'  // OPTIONAL if you use your own init scripting
+import componentsInit from './util/componentsInit.js' // OPTIONAL if you use your own init scripting
 import {version as Version} from './../package.json'
-import { one } from 'shorter.js'
+import one from 'shorter.js'
 
 import Alert from './components/alert-native.js'
 // add more components you need HERE
@@ -162,6 +156,13 @@ var BSN = require("bootstrap.native");
 
 // Create a Button instance:
 var btn = new BSN.Button(element,option);
+```
+
+Alternatively you can use individual components as modules:
+```js
+var Button = require("bootstrap.native/dist/components/button-native.js");
+
+var myBtnInit = new Button('#myBtnID');
 ```
 
 **Important note**: If you are working in a virtual browser environment (i.e. running front-end tests in **NodeJS**), `bootstrap.native` requires both `window` and `document` to be in scope. You will need to use a mock browser.
