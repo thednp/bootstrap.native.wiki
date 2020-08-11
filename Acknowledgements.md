@@ -1,11 +1,13 @@
 ## BSN General Information
+This library is not a perfect drop-in replacement of the original jQuery Plugins, as some functionalities have been added over time into the official Bootstrap code base, we decided to skip them for lack of requests/interest.
+
 This library does not require the **[Popper](https://popper.js.org/)** script for **Dropdown**, **Popover** and **Tooltip** components like the original script does and the additional features from **Popper** have been [partially implemented](https://github.com/thednp/bootstrap.native/issues/158) into our library.
 
 The [demo page for BSN](http://thednp.github.io/bootstrap.native/index.html) provides documentation for a general guidance on how to use the components and applies to the current version and the [legacy version](https://github.com/thednp/bootstrap.native/tree/legacy), except that the ladder version is missing some functionality added for V3.x
 mentioned in [this post](https://github.com/thednp/bootstrap.native/issues/306).
 
 ## All Components Can Be Initialized Automatically
-If you include the library in your site and all elements use propper markup, everything including **Tooltip** and **Popover** is initialized on load via their **DATA API** specific attributes.
+If you include the library in your site and all elements use proper markup, everything including **Tooltip** and **Popover** is initialized on load via their **DATA API** specific attributes.
 
 ## Use The Build Files
 The library is ES6/ES7 sourced which means that you might not use the files in the `/src` folder right away, except modern browsers with ES6/ES7 support.
@@ -21,14 +23,6 @@ Additionally, all elements that the components target for initialization will st
 EG: `myModalTrigger.Modal`.
 
 If your application delivers content dynamically, you surely need to [check this out](https://github.com/thednp/bootstrap.native/wiki/How-to-use#dynamic-content).
-
-## Content Sanitizing
-For components like **Tooltip** and **Popover** or **Modal** with its `setContent()` method will require your special attention because YOU need to make sure that your for content is properly sanitized.
-
-## Error Reporting
-All components initialization scripting is wrapped in a `try{}` and `catch(error){}` wrapper to help with troubleshooting and prevent rendering your pages or applications unresponsive. The feature generally throws your errors with a direct reference of the error origin. 
-
-EG: `BSN.Carousel: ERROR CODE`.
 
 ## Original Events
 Most events like `show`, `hide`, `slide` or `close` can be default prevented, which means you can use `event.PreventDefault()` with your conditional functions. Other events like `shown`, `hidden` or `slid` don't have this functionality as it might break the page functionality or other application.
