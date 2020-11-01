@@ -73,7 +73,7 @@ import initCallback from './util/initCallback.js'  // OPTIONAL if you use your o
 import removeDataAPI from './util/removeDataAPI.js'  // OPTIONAL if you use your own init scripting
 import componentsInit from './util/componentsInit.js' // OPTIONAL if you use your own init scripting
 import {version as Version} from './../package.json'
-import one from 'shorter.js'
+import one from 'shorter.js' // OPTIONAL if you use your own init scripting
 
 import Alert from './components/alert-native.js'
 // add more components you need HERE
