@@ -6,11 +6,23 @@ This library does not require the **[Popper](https://popper.js.org/)** script fo
 The [demo page for BSN](http://thednp.github.io/bootstrap.native/index.html) provides documentation for a general guidance on how to use the components and applies to the current version and the [legacy version](https://github.com/thednp/bootstrap.native/tree/legacy), except that the ladder version is missing some functionality added for V3.x
 mentioned in [this post](https://github.com/thednp/bootstrap.native/issues/306).
 
+## Event Delegation
+The original plugins attach events to the `<DOCUMENT>` and/or `window` and delegate handlers for events like `click` to each component specific selector which is different from BSN implementation, very similar to how jQuery plugins traditionally work.
+
+Our implementation is focused on having the least possible overhead in event delegation and that is why we always attach event handlers to our component specific target elements. Further more, *only* the **ScrollSpy** component makes use of the `resize` event on the `window` element for its functionality and *only* when the target of the `scroll` event is required for a specific instance.
+
+Other components like **Modal**, **Dropdown**, **Popover** and **Tooltip** do make use of event delegation for event handlers attached to the `<DOCUMENT>` or `window` elements, but only temporary. While for instance a `<div class="dropdown-menu">` is shown to the user, event handlers will reposition the visible element on both `scroll` and `resize` events, then when the `<div class="dropdown-menu">` is hidden to the user, these event handlers are detached.
+
+## Content Sanitization
+BSN doesn't include any sanitize option for **Tooltip**, **Popover**, **Modal** components for their DOM manipulation functions, you have the freedom to use your preferred solution specific to your context: PHP, JavaScript, Python, Ruby, etc.
+
 ## All Components Can Be Initialized Automatically
-If you include the library in your site and all elements use proper markup, everything including **Tooltip** and **Popover** is initialized on load via their **DATA API** specific attributes.
+If you include the library in your site and all elements use proper markup, everything including **Tooltip** and **Popover** are initialized on load via their **DATA API** specific attributes. To disable the automatic initialization, you can either create a custom build to exclude components initialization OR don't use the specific DATA API attributes.
 
 ## Use The Build Files
-The library is ES6/ES7 sourced which means that you might not use the files in the `/src` folder right away, except modern browsers with ES6/ES7 support.
+The library is ES6+ sourced which means that you might not use the files in the `/src` folder right away, except modern browsers with ES6+ support. The library provides UMD and ESM bundles, minified and un-minified as well as individual components are ESM modules for the latest Bootstrap version, all in the `/dist` folder. 
+
+In addition it also includes the next generation Bootstrap builds and sources.
 
 ## Some Features Have Been Altered
 For instance we don't have a `show` option for **Modal** due to the flexibility nature of native JavaScript, as well as other external content related option, but that's fully explained for each component.
@@ -33,9 +45,60 @@ While the original events like `show.bs.modal` are inline with the original comp
 ## Additional Styling
 The dismiss **Popover** close button would require some adjustments for perfect looks. Copy this code in your application CSS files.
 
-```stylesheet
+```css
 /* styles the close button for the dismissible popovers */
+/* Bootstrap 4 */
 .popover .close {
   line-height: 0.75;
 }
+
+/* Bootstrap 5 */
+.popover .btn-close {
+  position: absolute;
+  right: 0.75em;
+}
 ```
+
+The original Bootstrap plugin for **Dropdown** does not support nested dropdown menus, but it does provide excellent CSS classes we can use with our version of the component, which does support nesting.
+
+If you like to mess around with our **Dropdown** component for Bootstrap 5, which by the way also implements an automatic repositioning functionality similar to **[Popper](https://popper.js.org/)**, here's some additional CSS you might want to try:
+
+```css
+/* Bootstrap 5 basic support for nested Dropdown */
+.dropdown-menu .dropstart > .dropdown-menu,
+.dropdown-menu .dropend > .dropdown-menu {
+  top: 0;
+  margin-top: 0;
+  margin-right: .125rem;
+}
+.dropdown-menu .dropstart > .dropdown-menu {
+  right: 100%;
+  left: auto;
+}
+.dropdown-menu .dropend > .dropdown-menu {
+  right: auto;
+  left: 100%;
+}
+
+.dropstart > .dropdown-menu > .dropup > .dropdown-menu {
+  right: auto;
+  left: 100%;
+}
+.dropend > .dropdown-menu > .dropup > .dropdown-menu {
+  right: 100%;
+  left: auto;
+}
+
+.dropup .dropstart > .dropdown-menu,
+.dropup .dropend > .dropdown-menu,
+.dropup .dropup > .dropdown-menu,
+.dropstart .dropup > .dropdown-menu,
+.dropend .dropup > .dropdown-menu {
+  top: auto;
+  bottom: 0;
+  margin-top: 0;
+  margin-bottom: calc(-.5em  - 1px);
+}
+```
+
+FOr a much better user experience
