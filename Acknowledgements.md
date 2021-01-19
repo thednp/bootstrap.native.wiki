@@ -101,4 +101,4 @@ If you like to mess around with our **Dropdown** component for Bootstrap 5, whic
 }
 ```
 
-FOr a much better user experience
+For a much better user experience, you might also want to consider our [Navbar](http://thednp.github.io/navbar.js/bootstrap.html).
