@@ -59,9 +59,7 @@ The dismiss **Popover** close button would require some adjustments for perfect 
 }
 ```
 
-The original Bootstrap plugin for **Dropdown** does not support nested dropdown menus, but it does provide excellent CSS classes we can use with our version of the component, which does support nesting.
-
-If you like to mess around with our **Dropdown** component for Bootstrap 5, which by the way also implements an automatic repositioning functionality similar to **[Popper](https://popper.js.org/)**, here's some additional CSS you might want to try:
+The original Bootstrap plugin for **Dropdown** does not support nested dropdown menus, but it does provide excellent CSS classes we can use with our version of the component, which does support nesting. If you like to mess around with our component for Bootstrap 5, which by the way also implements an automatic repositioning functionality similar to **[Popper](https://popper.js.org/)**, here's some additional CSS you might want to try:
 
 ```css
 /* Bootstrap 5 basic support for nested Dropdown */
