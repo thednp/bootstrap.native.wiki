@@ -38,7 +38,7 @@ Also we don't sport any options like `html` for **Popover** / **Tooltip** since 
 
 
 ## Some features are even better
-* How about access to instance object without a `getInstance()` method (EG: `document.getElementById('myModal').Modal`)? Keep in mind that `this` only expose public methods and nothing else.
+* How about access to instance object without a `getInstance()` method (EG: `myModalElement.Modal`)? Keep in mind that `this` only expose public methods and nothing else.
 * How about having a `paused` class for **Carousel** when in paused state?
 * Or an option to keep a **Dropdown** open as if you would have a form inside (later implemented in vanilla version too)?
 * **Tooltip** and **Popover** automatic (re)positioning without any required option or third party scripts. Not good enough?
