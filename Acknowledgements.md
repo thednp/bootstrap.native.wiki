@@ -39,17 +39,12 @@ Also we don't sport any options like `html` for **Popover** / **Tooltip** since 
 
 ## Some features are even better
 * How about access to instance object without a `getInstance()` method (EG: `myModalElement.Modal`)? Keep in mind that `this` only expose public methods and nothing else.
-* How about having a `paused` class for **Carousel** when in paused state?
-* Or an option to keep a **Dropdown** open as if you would have a form inside (later implemented in vanilla version too)?
-* **Tooltip** and **Popover** automatic (re)positioning without any required option or third party scripts. Not good enough?
+* Or having a `paused` class for **Carousel** when in paused state?
+* Want an option to keep a **Dropdown** open as if you would have a form inside (later implemented in vanilla version too)?
+* **Dropdown**, **Tooltip** and **Popover** automatic (re)positioning without any required option or third party scripts. Not good enough?
 * **Tooltip** and **Popover** `mousemove` event listeners for Media elements, without Popper?
 * **Tab** component can do a nice transition when tab contents have different heights, and now with the Bootstrap 5 version you don't even have to set any option for that. Neat?
-* 
-
-Additionally, all elements that the components target for initialization will store the initialization object, giving you full access even for instances when the DATA API was used. This is somewhat similar to the `bootstrap.Alert.getInstance(Element)` method, except that, for maximum security, our implementation only expose public methods and nothing else.
-
-EG: `myModalTrigger.Modal` or `myModal.Modal` if the modal is independent from a triggering element.
-
+* Did you know BSN is around 20-30% of the size of the original library?
 
 ## Dynamic Content
 If your application delivers content dynamically, you surely need to [check this out](https://github.com/thednp/bootstrap.native/wiki/How-to-use#dynamic-content).
