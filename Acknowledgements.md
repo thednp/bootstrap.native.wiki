@@ -8,20 +8,22 @@ The [demo page for BSN](http://thednp.github.io/bootstrap.native/index.html) pro
 ## Event Delegation
 The original plugins attach events to the `<DOCUMENT>` and/or `window` and delegate handlers for events like `click` to each component specific selector, very similar to how jQuery plugins traditionally work. Our implementation is different. For sure nothing can stop you from creating your own initialization script with your own builds to do exactly what original plugins do.
 
-Our implementation is focused on having the least possible overhead in event delegation and that is why we always attach event handlers to our component specific target elements. Further more, *only* the **ScrollSpy** component makes use of the `resize` or `scroll` events on the `window` element for its functionality and *only* when the target of the `scroll` event is required for a specific instance. In fact the **ScrollSpy** component's event listeners are always attached to the global object and only those.
+Our implementation is focused on having the least possible overhead in event delegation and that is why we always attach event handlers to our component specific target elements. Further more, *only* the **ScrollSpy** component makes use of the `resize` or `scroll` events on the `window` element for its functionality and *only* when the target of the `scroll` event is required for a specific instance. In fact the **ScrollSpy** component's `scroll` & `resize` event listeners are always attached to the global object and only those.
 
 Other components like **Modal**, **Dropdown**, **Popover** and **Tooltip** also make use of event delegation for event handlers attached to the `<DOCUMENT>` or `window` elements, but only for a short period of time. While for instance a `<div class="dropdown-menu">` is shown to the user, event handlers will reposition the visible element on both `scroll` and `resize` events, then when the `<div class="dropdown-menu">` is hidden to the user, these event handlers are detached.
 
+The **Carousel** component will attach an event listener for `keydown` to the global object for its keyboard navigation feature, but with no effect to performance, especially if no carousel element is visible in the viewport.
+
 ## Content Sanitization
-BSN doesn't include any sanitize utility, however both **Tooltip** and **Popover** components come with `sanitizeFn` option you can use yourself. You have the freedom to use your preferred solution specific to your context: PHP, JavaScript, Python, Ruby, etc.
+BSN doesn't include any sanitization utility, however both **Tooltip** and **Popover** components come with `sanitizeFn` option you can set to use yourself. You have the freedom to use your preferred solution specific to your context: PHP, JavaScript, Python, Ruby, etc.
 
 ## All Components Can Be Initialized Automatically
 If you include the library in your site and all elements use proper markup, everything including **Tooltip** and **Popover** are initialized on load via their **DATA API** specific attributes. To disable the automatic initialization, you can either create a custom build to exclude components initialization OR don't use the specific DATA API attributes in your markup. Totally up to you!
 
 ## Use The Build Files
-The library is ES6+ sourced which means that you might not use the files in the `/src` folder right away, except some modern browsers with ES6+ support. The library provides UMD and ESM bundles, minified and un-minified as well as individual components are ESM modules for the latest stable Bootstrap version, all in the `/dist` folder. 
+The library is ES6+ sourced which means that you might not use the files in the `/src` folder right away, except some modern browsers with ES6+ support. The library provides UMD and ESM bundles, minified and un-minified as well as individual components are ESM modules for the latest stable Bootstrap version, all in the `/dist` folder.
 
-In addition it also includes the next generation Bootstrap builds and sources.
+You can also create deduped bundles by importing only specific components into your application, again, totally up to you.
 
 ## Some Features Have Been Slightly Altered
 For instance we don't have a `show` option for **Modal** due to the flexibility nature of native JavaScript, Bootstrap 5 also deprecated this option; but that's fully explained for each component in the demo page.
