@@ -1,46 +1,53 @@
 ## BSN General Information
-This library is not a perfect drop-in replacement of the original jQuery Plugins, as some functionalities have been added over time into the official Bootstrap code base, we decided to skip them for lack of requests/interest.
+This library is not a perfect drop-in replacement of the original jQuery Plugins, as some functionalities have been added over time into the official Bootstrap code base, we decided to skip them for lack of requests/interest. Still, with a library of only 10Kb gZiped, you can do most of Bootstrap 5 + Popper.js combined, which is something you should consider.
 
-This library does not require the **[Popper](https://popper.js.org/)** script for **Dropdown**, **Popover** and **Tooltip** components like the original script does and the additional features from **Popper** have been [partially implemented](https://github.com/thednp/bootstrap.native/issues/158) into our library.
+This library does not require the **[Popper](https://popper.js.org/)** library for **Dropdown**, **Popover** and **Tooltip** components like the original script and the additional features from **Popper** have been partially implemented [first for Tooltip / Popover](https://github.com/thednp/bootstrap.native/issues/158) and later for **Dropdown**.
 
-The [demo page for BSN](http://thednp.github.io/bootstrap.native/index.html) provides documentation for a general guidance on how to use the components and applies to the current version and the [legacy version](https://github.com/thednp/bootstrap.native/tree/legacy), except that the ladder version is missing some functionality added for V3.x
-mentioned in [this post](https://github.com/thednp/bootstrap.native/issues/306).
+The [demo page for BSN](http://thednp.github.io/bootstrap.native/index.html) provides documentation for a general guidance on how to use the components and applies to the current stable Bootstrap version and the legacy or future version.
 
 ## Event Delegation
-The original plugins attach events to the `<DOCUMENT>` and/or `window` and delegate handlers for events like `click` to each component specific selector which is different from BSN implementation, very similar to how jQuery plugins traditionally work.
+The original plugins attach events to the `<DOCUMENT>` and/or `window` and delegate handlers for events like `click` to each component specific selector, very similar to how jQuery plugins traditionally work. Our implementation is different. For sure nothing can stop you from creating your own initialization script with your own builds to do exactly what original plugins do.
 
-Our implementation is focused on having the least possible overhead in event delegation and that is why we always attach event handlers to our component specific target elements. Further more, *only* the **ScrollSpy** component makes use of the `resize` event on the `window` element for its functionality and *only* when the target of the `scroll` event is required for a specific instance.
+Our implementation is focused on having the least possible overhead in event delegation and that is why we always attach event handlers to our component specific target elements. Further more, *only* the **ScrollSpy** component makes use of the `resize` or `scroll` events on the `window` element for its functionality and *only* when the target of the `scroll` event is required for a specific instance. In fact the **ScrollSpy** component's event listeners are always attached to the global object and only those.
 
-Other components like **Modal**, **Dropdown**, **Popover** and **Tooltip** do make use of event delegation for event handlers attached to the `<DOCUMENT>` or `window` elements, but only temporary. While for instance a `<div class="dropdown-menu">` is shown to the user, event handlers will reposition the visible element on both `scroll` and `resize` events, then when the `<div class="dropdown-menu">` is hidden to the user, these event handlers are detached.
+Other components like **Modal**, **Dropdown**, **Popover** and **Tooltip** also make use of event delegation for event handlers attached to the `<DOCUMENT>` or `window` elements, but only for a short period of time. While for instance a `<div class="dropdown-menu">` is shown to the user, event handlers will reposition the visible element on both `scroll` and `resize` events, then when the `<div class="dropdown-menu">` is hidden to the user, these event handlers are detached.
 
 ## Content Sanitization
-BSN doesn't include any sanitize option for **Tooltip**, **Popover**, **Modal** components for their DOM manipulation functions, you have the freedom to use your preferred solution specific to your context: PHP, JavaScript, Python, Ruby, etc.
+BSN doesn't include any sanitize utility, however both **Tooltip** and **Popover** components come with `sanitizeFn` option you can use yourself. You have the freedom to use your preferred solution specific to your context: PHP, JavaScript, Python, Ruby, etc.
 
 ## All Components Can Be Initialized Automatically
-If you include the library in your site and all elements use proper markup, everything including **Tooltip** and **Popover** are initialized on load via their **DATA API** specific attributes. To disable the automatic initialization, you can either create a custom build to exclude components initialization OR don't use the specific DATA API attributes.
+If you include the library in your site and all elements use proper markup, everything including **Tooltip** and **Popover** are initialized on load via their **DATA API** specific attributes. To disable the automatic initialization, you can either create a custom build to exclude components initialization OR don't use the specific DATA API attributes in your markup. Totally up to you!
 
 ## Use The Build Files
-The library is ES6+ sourced which means that you might not use the files in the `/src` folder right away, except modern browsers with ES6+ support. The library provides UMD and ESM bundles, minified and un-minified as well as individual components are ESM modules for the latest Bootstrap version, all in the `/dist` folder. 
+The library is ES6+ sourced which means that you might not use the files in the `/src` folder right away, except some modern browsers with ES6+ support. The library provides UMD and ESM bundles, minified and un-minified as well as individual components are ESM modules for the latest stable Bootstrap version, all in the `/dist` folder. 
 
 In addition it also includes the next generation Bootstrap builds and sources.
 
-## Some Features Have Been Altered
-For instance we don't have a `show` option for **Modal** due to the flexibility nature of native JavaScript, as well as other external content related option, but that's fully explained for each component.
+## Some Features Have Been Slightly Altered
+For instance we don't have a `show` option for **Modal** due to the flexibility nature of native JavaScript, Bootstrap 5 also deprecated this option; but that's fully explained for each component in the demo page.
+
+Also we don't sport any options like `html` for **Popover** / **Tooltip** since we already use `Element.innerHTML` to fill in the title and / or content into the designated template.
+
 
 ## Some features are even better
-How about having a `paused` class for **Carousel** when in paused state, or an option to keep a **Dropdown** open as if you would have a form inside, or **Tooltip** and **Popover** automatic (re)positioning without any required option or third party scripts. Our **Tab** component can do a nice transition when tab contents have different heights, and many more you can learn about these improvements for each component.
+* How about having a `paused` class for **Carousel** when in paused state?
+* Or an option to keep a **Dropdown** open as if you would have a form inside (later implemented in vanilla version too)?
+* **Tooltip** and **Popover** automatic (re)positioning without any required option or third party scripts.
+* **Tab** component can do a nice transition when tab contents have different heights, and now with the Bootstrap 5 version you don't even have to set any option for that.
 
-Additionally, all elements that the components target for initialization will store the initialization object, giving you full access even for instances when the DATA API was used.
+Additionally, all elements that the components target for initialization will store the initialization object, giving you full access even for instances when the DATA API was used. This is somewhat similar to the `bootstrap.Alert.getInstance(Element)` method, except that, for maximum security, our implementation only expose public methods and nothing else.
 
-EG: `myModalTrigger.Modal`.
+EG: `myModalTrigger.Modal` or `myModal.Modal` if the modal is independent from a triggering element.
 
+
+## Dynamic Content
 If your application delivers content dynamically, you surely need to [check this out](https://github.com/thednp/bootstrap.native/wiki/How-to-use#dynamic-content).
 
 ## Original Events
-Most events like `show`, `hide`, `slide` or `close` can be default prevented, which means you can use `event.PreventDefault()` with your conditional functions. Other events like `shown`, `hidden` or `slid` don't have this functionality as it might break the page functionality or other application.
+Most events like `show`, `hide`, `slide` or `close` can be default prevented, which means you can use `event.preventDefault()` with your conditional functions. Other events like `shown`, `hidden` or `slid` don't have this functionality as it might break the page functionality or other application.
 
 ## Namespace 
-While the original events like `show.bs.modal` are inline with the original components exactly, some method names might not be the same with the original library.
+While the original events like `show.bs.modal` are inline with the original components exactly, some method names might not be the same with the original library. You should check the documentation provided in the demo page.
 
 ## Additional Styling
 The dismiss **Popover** close button would require some adjustments for perfect looks. Copy this code in your application CSS files.
