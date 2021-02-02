@@ -5,6 +5,12 @@ This library does not require the **[Popper](https://popper.js.org/)** library f
 
 The [demo page for BSN](http://thednp.github.io/bootstrap.native/index.html) provides documentation for a general guidance on how to use the components and applies to the current stable Bootstrap version and the legacy or future version.
 
+## Component Options
+All our components that provide instance options have their default values and are used when no option is provided on initialization. By default this is the default order of priority for instance options (from top - the highest to bottom - the lowest):
+* JavaScript initialization options (EG: `new BSN.Modal('#target',{backdrop: false })`)
+* DATA API options (EG: `<button data-bs-backdrop="false" data-toggle="modal">`)
+* default options (EG: `defaultModalOptions = { backdrop: true }`)
+
 ## Event Delegation
 The original plugins attach events to the `<DOCUMENT>` and/or `window` and delegate handlers for events like `click` to each component specific selector, very similar to how jQuery plugins traditionally work. Our implementation is different. For sure nothing can stop you from creating your own initialization script with your own builds to do exactly what original plugins do.
 
@@ -34,8 +40,10 @@ Also we don't sport any options like `html` for **Popover** / **Tooltip** since 
 ## Some features are even better
 * How about having a `paused` class for **Carousel** when in paused state?
 * Or an option to keep a **Dropdown** open as if you would have a form inside (later implemented in vanilla version too)?
-* **Tooltip** and **Popover** automatic (re)positioning without any required option or third party scripts.
-* **Tab** component can do a nice transition when tab contents have different heights, and now with the Bootstrap 5 version you don't even have to set any option for that.
+* **Tooltip** and **Popover** automatic (re)positioning without any required option or third party scripts. Not good enough?
+* **Tooltip** and **Popover** `mousemove` event listeners for Media elements, without Popper?
+* **Tab** component can do a nice transition when tab contents have different heights, and now with the Bootstrap 5 version you don't even have to set any option for that. Neat?
+* 
 
 Additionally, all elements that the components target for initialization will store the initialization object, giving you full access even for instances when the DATA API was used. This is somewhat similar to the `bootstrap.Alert.getInstance(Element)` method, except that, for maximum security, our implementation only expose public methods and nothing else.
 
