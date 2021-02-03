@@ -33,7 +33,7 @@ You've loaded the library and you're ready to go:
 var myModal = new BSN.Modal('[data-toggle="modal"]', options);
 ```
 
-## ES6/ES7 Basic Example
+## ES6+ Basic Example
 You can import the entire library into your application and roll it out:
 ```js
 import BSN from "bootstrap.native/dist/bootstrap-native.esm.min.js";
@@ -67,8 +67,54 @@ You can make a custom build of `bootstrap.native`, including only the components
 
 * create a new file `path-to-BSN/src/index-custom.js`
 * drop this code, see `/src/index.js` and `/src/util/init.js` for a full reference:
+```js
+/* BSN for Bootstrap 5.x
+----------------------- */
+// import components you need
+import Alert from './components-v5/alert-native.js'
+
+// add your components info
+import { alertInit } from '../components-v5/alert-native.js'
+
+// build the componentsInit object
+const componentsInit = {
+  Alert: alertInit,
+  // add your componentInit here
+}
+
+function initializeDataAPI( konstructor, collection ){
+  Array.from( collection ).map( x => new konstructor(x) )
+}
+function removeElementDataAPI( component, collection ){
+  Array.from( collection ).map( x => x[component] && x[component].dispose() )
+}
+
+export function Callback( lookUp = 0, init = 0 ){
+  const action = init ? initializeDataAPI : removeElementDataAPI
+  lookUp = lookUp instanceof Element ? lookUp : document
+
+  for (const component in componentsInit) {
+    action( init ? componentsInit[component].constructor : component,
+      lookUp.querySelectorAll( componentsInit[component].selector ) )
+  }
+}
+
+// bulk initialize all components
+document.body ? Callback(0,1) : 
+document.addEventListener( 'DOMContentLoaded', () => Callback(0,1), { once: true })
+
+export default {
+  Alert,
+  // update the list here
+
+  Callback,
+  Version
+}
+```
 
 ```js
+/* BSN for Bootstrap 4.x
+----------------------- */
 import initCallback from './util/initCallback.js'  // OPTIONAL if you use your own init scripting
 import removeDataAPI from './util/removeDataAPI.js'  // OPTIONAL if you use your own init scripting
 import componentsInit from './util/componentsInit.js' // OPTIONAL if you use your own init scripting
@@ -110,7 +156,30 @@ npm run custom INPUTFILE:src/index-custom.js,OUTPUTFILE:dist/bootstrap-native-cu
 ## Dynamic Content
 Go the the [demo page](https://thednp.github.io/bootstrap.native/), open the console and type in `BSN` and hit Enter, you get the following object:
 
+
 ```js
+/* BSN for Bootstrap 5.x
+----------------------- */
+BSN = {
+  Alert,
+  Button,
+  Carousel,
+  Collapse,
+  Dropdown,
+  Modal,
+  Popover,
+  ScrollSpy,
+  Tab,
+  Toast,
+  Tooltip,
+  version: '3.x',
+  Callback: function(lookup,initialize=true){},
+}
+```
+
+```js
+/* BSN for Bootstrap 4.x
+----------------------- */
 BSN = {
   Alert,
   Button,
@@ -128,9 +197,15 @@ BSN = {
   supports: [ /* an array with supported components */ ]
 }
 ```
-You can now use the `initCallback` in combination with various events, like so:
+You can now use the `Callback` (V5) or `initCallback` (V4) in combination with various events, like so:
 
 ```javascript
+// BSN for Bootstrap 5
+document.addEventListener('eventName', function(){
+  BSN.Callback('#myContainer',true);
+}, false);
+
+// BSN for Bootstrap 4
 document.addEventListener('eventName', function(){
   BSN.initCallback(document.getElementById('myContainer'));
 }, false);
@@ -140,6 +215,12 @@ You might want to use events like `turbolinks:load` (discussed [here](https://st
 In other cases you may want to remove components from your elements, there is another callback [removeDataAPI](https://github.com/thednp/bootstrap.native/blob/master/src/util/callbacks.js#L17-L25) (not exported to global by default, but you can easily include it in own [custom builds](#custom-builds)).
 
 ```javascript
+// BSN for Bootstrap 5
+document.addEventListener('eventName', function(){
+  BSN.Callback('#myContainer',false);
+}, false);
+
+// BSN for Bootstrap 4
 document.addEventListener('eventName', function(){
   BSN.removeDataAPI(document.getElementById('myContainer'));
 }, false);
