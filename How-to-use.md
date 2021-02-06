@@ -156,29 +156,8 @@ npm run custom INPUTFILE:src/index-custom.js,OUTPUTFILE:dist/bootstrap-native-cu
 ## Dynamic Content
 Go the the [demo page](https://thednp.github.io/bootstrap.native/), open the console and type in `BSN` and hit Enter, you get the following object:
 
-
 ```js
-/* BSN for Bootstrap 5.x
------------------------ */
-BSN = {
-  Alert,
-  Button,
-  Carousel,
-  Collapse,
-  Dropdown,
-  Modal,
-  Popover,
-  ScrollSpy,
-  Tab,
-  Toast,
-  Tooltip,
-  version: '3.x',
-  Callback: function(lookup,initialize=true){},
-}
-```
-
-```js
-/* BSN for Bootstrap 4.x
+/* BSN for Bootstrap 4+
 ----------------------- */
 BSN = {
   Alert,
@@ -197,15 +176,10 @@ BSN = {
   supports: [ /* an array with supported components */ ]
 }
 ```
-You can now use the `Callback` (V5) or `initCallback` (V4) in combination with various events, like so:
+You can now use the `initCallback` in combination with various events, like so:
 
 ```javascript
-// BSN for Bootstrap 5
-document.addEventListener('eventName', function(){
-  BSN.Callback('#myContainer',true);
-}, false);
-
-// BSN for Bootstrap 4
+// BSN for Bootstrap 4+
 document.addEventListener('eventName', function(){
   BSN.initCallback(document.getElementById('myContainer'));
 }, false);
@@ -215,12 +189,7 @@ You might want to use events like `turbolinks:load` (discussed [here](https://st
 In other cases you may want to remove components from your elements, there is another callback [removeDataAPI](https://github.com/thednp/bootstrap.native/blob/master/src/util/callbacks.js#L17-L25) (not exported to global by default, but you can easily include it in own [custom builds](#custom-builds)).
 
 ```javascript
-// BSN for Bootstrap 5
-document.addEventListener('eventName', function(){
-  BSN.Callback('#myContainer',false);
-}, false);
-
-// BSN for Bootstrap 4
+// BSN for Bootstrap 4+
 document.addEventListener('eventName', function(){
   BSN.removeDataAPI(document.getElementById('myContainer'));
 }, false);
