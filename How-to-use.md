@@ -82,6 +82,8 @@ const componentsInit = {
   // add your componentInit here
 }
 
+// Add your desired mass initialization script here
+// the following is default with BSN
 function initializeDataAPI( konstructor, collection ){
   Array.from( collection ).map( x => new konstructor(x) )
 }
@@ -89,19 +91,18 @@ function removeElementDataAPI( component, collection ){
   Array.from( collection ).map( x => x[component] && x[component].dispose() )
 }
 
-export function Callback( lookUp = 0, init = 0 ){
-  const action = init ? initializeDataAPI : removeElementDataAPI
+function initCallback( lookUp ){
   lookUp = lookUp instanceof Element ? lookUp : document
 
-  for (const component in componentsInit) {
-    action( init ? componentsInit[component].constructor : component,
-      lookUp.querySelectorAll( componentsInit[component].selector ) )
+  for (const comp in componentsInit) {
+    const { constructor, selector } = componentsInit[comp]
+    initializeDataAPI( constructor, lookUp.querySelectorAll( selector ) )
   }
 }
 
 // bulk initialize all components
-document.body ? Callback(0,1) : 
-document.addEventListener( 'DOMContentLoaded', () => Callback(0,1), { once: true })
+document.body ? initCallback() : 
+document.addEventListener( 'DOMContentLoaded', () => initCallback(), { once: true })
 
 export default {
   Alert,
