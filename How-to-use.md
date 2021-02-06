@@ -67,6 +67,7 @@ You can make a custom build of `bootstrap.native`, including only the components
 
 * create a new file `path-to-BSN/src/index-custom.js`
 * drop this code, see `/src/index.js` and `/src/util/init.js` for a full reference:
+
 ```js
 /* BSN for Bootstrap 5.x
 ----------------------- */
@@ -87,9 +88,6 @@ const componentsInit = {
 function initializeDataAPI( konstructor, collection ){
   Array.from( collection ).map( x => new konstructor(x) )
 }
-function removeElementDataAPI( component, collection ){
-  Array.from( collection ).map( x => x[component] && x[component].dispose() )
-}
 
 function initCallback( lookUp ){
   lookUp = lookUp instanceof Element ? lookUp : document
@@ -108,7 +106,7 @@ export default {
   Alert,
   // update the list here
 
-  Callback,
+  initCallback,
   Version
 }
 ```
