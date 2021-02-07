@@ -127,7 +127,6 @@ import initCallback from './util/initCallback.js'  // OPTIONAL if you use your o
 import removeDataAPI from './util/removeDataAPI.js'  // OPTIONAL if you use your own init scripting
 import componentsInit from './util/componentsInit.js' // OPTIONAL if you use your own init scripting
 import {version as Version} from './../package.json'
-import one from 'shorter.js' // OPTIONAL if you use your own init scripting
 
 import Alert from './components/alert-native.js'
 // add more components you need HERE
@@ -138,7 +137,8 @@ componentsInit.Alert = [ Alert, '[data-dismiss="alert"]']
 
 // bulk initialize all components
 // OPTIONAL if you use your own init scripting
-document.body ? initCallback() : one( document, 'DOMContentLoaded', initCallback );  
+document.body ? initCallback() : 
+document.addEventListener( 'DOMContentLoaded', initCallback, { once: true } );  
 
 export default {
   Alert,
@@ -180,8 +180,7 @@ BSN = {
   Toast,
   Tooltip,
   version: '3.x',
-  initCallback: function(lookup){},
-  supports: [ /* an array with supported components */ ]
+  initCallback: function(lookup){}
 }
 ```
 You can now use the `initCallback` in combination with various events, like so:
