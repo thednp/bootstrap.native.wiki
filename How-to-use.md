@@ -3,16 +3,25 @@ To load the library from CDN, drop one of these lines below before your ending `
 
 **jsdelivr repository**
 
+Bootstrap 5
 ```markup
-<script src="https://cdn.jsdelivr.net/npm/bootstrap.native@3.0.0/dist/bootstrap-native.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap.native@3.0.14d/dist/bootstrap-native-v5.min.js"></script>
+```
+Bootstrap 4
+```markup
+<script src="https://cdn.jsdelivr.net/npm/bootstrap.native@3.0.14d/dist/bootstrap-native.min.js"></script>
 ```
 
-**cdnjs repository** 
+**cdnjs repository**
 
+Bootstrap 5
 ```markup
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap.native/3.0.0/bootstrap-native.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap.native/3.0.14d/bootstrap-native-v5.min.js"></script>
 ```
-
+Bootstrap 4
+```markup
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap.native/3.0.14d/bootstrap-native.min.js"></script>
+```
 Latest releases [come here](https://www.jsdelivr.com/#!bootstrap.native) on jsdelivr and [here](https://cdnjs.com/libraries/bootstrap.native) on cdnjs. Other [CDN links](https://duckduckgo.com/?q=bootstrap+native+cdn) are also available.
 
 ## Working locally
@@ -23,7 +32,7 @@ If you have to host the library in your project folders, [download the package](
 <script src="../assets/js/bootstrap-native.min.js"></script>
 ```
 
-The `/src` folder contains the ES6/ES7 JavaScript components and cannot be used right away, except select modern browsers can load them as modules or other ES6/ES7 applications.
+The `/src` folder contains the ES6+ JavaScript components and cannot be used right away, except select modern browsers can load them as modules or other ES6/ES7 applications.
 
 ## ES5 Basic example
 You've loaded the library and you're ready to go:
