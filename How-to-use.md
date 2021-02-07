@@ -109,7 +109,7 @@ function initCallback( lookUp ){
 
 // bulk initialize all components
 document.body ? initCallback() : 
-document.addEventListener( 'DOMContentLoaded', () => initCallback(), { once: true })
+document.addEventListener( 'DOMContentLoaded', initCallback, { once: true })
 
 export default {
   Alert,
