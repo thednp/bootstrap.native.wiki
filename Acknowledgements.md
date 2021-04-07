@@ -71,3 +71,44 @@ The dismiss **Popover** close button would require some adjustments for perfect 
   right: 0.75em;
 }
 ```
+
+Since the original plugin requires Popper.js and relies completely on it for positioning, our Bootstrap 5 version requires additional style for the **Dropdown** component, mainly for alternative positioning:
+
+```css
+/* DROPDOWN */
+.dropdown-menu {
+  margin: .125rem 0 0;
+}
+
+.dropdown-menu-end {
+  right: 0;
+  left: auto;
+}
+
+.dropup .dropdown-menu {
+  top: auto;
+  bottom: 100%;
+  margin-top: 0;
+  margin: 0 0 .125rem;
+}
+
+.dropstart .dropdown-menu {
+  top: 0;
+  right: 100%;
+  left: auto;
+  margin-top: 0;
+  margin: 0 .125rem 0;
+}
+
+.dropend .dropdown-menu {
+  top: 0;
+  right: auto;
+  left: 100%;
+  margin: 0 0 0 .125rem;
+}
+
+.dropright .dropdown-menu,
+.dropleft .dropdown-menu {
+  top: -1px;
+}
+```
