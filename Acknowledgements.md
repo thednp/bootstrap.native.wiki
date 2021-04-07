@@ -105,3 +105,4 @@ As for our **Dropdown** component, since the original plugin requires Popper.js 
   margin: 0 0 0 .125rem;
 }
 ```
+This change applies to Bootstrap 5.0.0-alpha3 and above. Might change in the future.
