@@ -1,5 +1,5 @@
 ## Before you go
-Highly recommended read, the [TL;DR](https://github.com/thednp/bootstrap.native/wiki/Acknowledgements#additional-styling) of this library is actually important.
+Highly recommended read, the [TL;DR](https://github.com/thednp/bootstrap.native/wiki/Acknowledgements) of this library is actually important. This library doesn't require any major third party library like Popper.js, but a small [set of CSS style rules](https://github.com/thednp/bootstrap.native/wiki/Acknowledgements#additional-styling).
 
 ## Load from CDN
 To load the library from CDN, drop one of these lines below before your ending `<head>` or `</body>` tag.
