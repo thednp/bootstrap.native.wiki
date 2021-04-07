@@ -92,21 +92,16 @@ As for our **Dropdown** component, since the original plugin requires Popper.js 
 }
 
 .dropstart .dropdown-menu {
-  top: 0;
+  top: -1px;
   right: 100%;
   left: auto;
   margin: 0 .125rem 0;
 }
 
 .dropend .dropdown-menu {
-  top: 0;
+  top: -1px;
   right: auto;
   left: 100%;
   margin: 0 0 0 .125rem;
-}
-
-.dropright .dropdown-menu,
-.dropleft .dropdown-menu {
-  top: -1px;
 }
 ```
