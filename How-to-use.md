@@ -8,22 +8,22 @@ To load the library from CDN, drop one of these lines below before your ending `
 
 Bootstrap 5
 ```markup
-<script src="https://cdn.jsdelivr.net/npm/bootstrap.native@3.0.14d/dist/bootstrap-native-v5.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap.native@3.0.15/dist/bootstrap-native.min.js"></script>
 ```
 Bootstrap 4
 ```markup
-<script src="https://cdn.jsdelivr.net/npm/bootstrap.native@3.0.14d/dist/bootstrap-native.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap.native@3.0.15/dist/bootstrap-native-v4.min.js"></script>
 ```
 
 **cdnjs repository**
 
 Bootstrap 5
 ```markup
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap.native/3.0.14d/bootstrap-native-v5.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap.native/3.0.15/bootstrap-native.min.js"></script>
 ```
 Bootstrap 4
 ```markup
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap.native/3.0.14d/bootstrap-native.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap.native/3.0.15/bootstrap-native-v4.min.js"></script>
 ```
 Latest releases [come here](https://www.jsdelivr.com/#!bootstrap.native) on jsdelivr and [here](https://cdnjs.com/libraries/bootstrap.native) on cdnjs. Other [CDN links](https://duckduckgo.com/?q=bootstrap+native+cdn) are also available.
 
@@ -84,14 +84,11 @@ You can make a custom build of `bootstrap.native`, including only the components
 /* BSN for Bootstrap 5.x
 ----------------------- */
 // import components you need
-import Alert from './components-v5/alert-native.js'
-
-// add your components info
-import { alertInit } from '../components-v5/alert-native.js'
+import Alert from './components/alert-native.js'
 
 // build the componentsInit object
 const componentsInit = {
-  Alert: alertInit,
+  Alert: Alert.init,
   // add your componentInit here
 }
 
