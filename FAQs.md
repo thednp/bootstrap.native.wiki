@@ -6,9 +6,6 @@ Some component public methods may have different names, but stay cool, for each 
 
 An important difference however is that the jQuery version will bind events globally and delegate the handlers to elements allowing the plugins to work with later added elements, more details [here](#does-it-work-with-later-added-elements).
 
-# Does it work with Webpack?
-The answer is **YES**. Check out this [repository](https://github.com/jonathanfleckenstein/bootstrap.native-loader).
-
 ## Does it work with legacy browsers?
 The answer is **YES**, Bootstrap Native is now compatible IE10+ so please make sure to check the [browser support](https://github.com/thednp/bootstrap.native/wiki/Browser-support) wiki page for an in depth guide on how to enable legacy browsers to use the library.
 
