@@ -48,14 +48,14 @@ var myModal = new BSN.Modal('[data-toggle="modal"]', options);
 ## ES6+ Basic Example
 You can import the entire library into your application and roll it out:
 ```js
-import BSN from "bootstrap.native/dist/bootstrap-native.esm.min.js";
+import BSN from "bootstrap.native/dist/bootstrap-native.esm";
 
 let myBtnInit = new BSN.Button('#myBtnID');
 ```
 Alternatively you can use individual components as modules:
 
 ```js
-import Button from 'bootstrap.native/dist/components/button-native.esm.js'
+import Button from 'bootstrap.native/dist/components/button-native.esm'
 
 let myBtnInit = new Button('#myBtnID');
 ```
@@ -84,27 +84,28 @@ You can make a custom build of `bootstrap.native`, including only the components
 /* BSN for Bootstrap 5.x
 ----------------------- */
 // import components you need
-import Alert from './components/alert-native.js'
+import Alert from './components/alert-native'
 
 // build the componentsInit object
 const componentsInit = {
-  Alert: Alert.init,
+  Alert: Alert,
   // add your componentInit here
 }
 
 // Add your desired mass initialization script here
 // the following is default with BSN
-function initializeDataAPI( konstructor, collection ){
-  Array.from( collection ).map( x => new konstructor(x) )
+function initComponentDataAPI(callback, collection) {
+  [...collection].forEach((x) => callback(x));
 }
 
-function initCallback( lookUp ){
-  lookUp = lookUp instanceof Element ? lookUp : document
+function initCallback( context ){
+  const lookUp = context && [Document, HTMLElement].some((x) => context instanceof x)
+    ? context : undefined;
 
-  for (const comp in componentsInit) {
-    const { constructor, selector } = componentsInit[comp]
-    initializeDataAPI( constructor, lookUp.querySelectorAll( selector ) )
-  }
+  Object.keys(componentsInit).forEach((comp) => {
+    const { init, selector } = componentsInit[comp];
+    initComponentDataAPI(init, lookup.querySelectorAll(selector));
+  });
 }
 
 // bulk initialize all components
