@@ -46,9 +46,3 @@ var myElement = document.getElementById('myElement');
 var myCarousel = new BSN.Carousel(myElement,options);
 ```
 More on jQuery plugins implementation [here](#does-it-use-data-api).
-
-
-# Does it run Crysis?
-I don't know.
-
-More FAQs coming soon..
