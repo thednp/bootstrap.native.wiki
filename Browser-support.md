@@ -1,4 +1,6 @@
-The BSN components are tested to work nearly perfect in all major browsers, including semi-legacy browsers starting with IE10. On the other hand BSN V4 requires IE10+ and there is a set of browsers that still require help.
+Starting with BSN v4.1, the V4 and V5 packages use different utilities and functionality, especially around browser detection and fallback, which means the V5 no longer supports IE as well as early versions of Microsoft Edge.
+
+The BSN components are tested to work nearly perfect in all major browsers, including semi-legacy browsers starting with IE10. On the other hand BSN V4 supports IE10+ and there is a set of browsers that still require help.
 
 In order to make legacy browsers comply with today's **HTML5** standards, make sure you include a polyfill that covers most essential **JavaScript API**.
 
