@@ -10,10 +10,10 @@ An important difference however is that the jQuery version will bind events glob
 The answer is **YES**, Bootstrap Native V4 is now compatible IE10+ so please make sure to check the [browser support](https://github.com/thednp/bootstrap.native/wiki/Browser-support) wiki page for an in depth guide on how to enable legacy browsers to use the library. However our V5 package does not support legacy browsers, which is inline with the original library.
 
 ## Does it use DATA API?
-The answer is **YES**, but it's different from the original version. The original version relies on jQuery's `data()` method to store functionality at the node level, while we only use the `data-toggle="dropdown"` or `data-interval="5000"` as a means of elements query or setting component options.
+The answer is **YES**, but it's different from the original version. The original version relies on jQuery's `data()` method to store functionality at the node level, while we only use the `data-bs-toggle="dropdown"` or `data-bs-target="#myTarget"` as a means of elements query or setting component options.
 
 ## Does it support nesting?
-The short answer is **NO**. The library does not support this kind of functionality especially for complex components like **Carousel**. The **Dropdown** supports it and is also showcased on the demo, while others like **Tab** or **Collapse** components might work but it wasn't tested or developed with nesting in mind. For components like **Tooltip** and **Popover** it wouldn't make sense.
+The short answer is **NO**. The library does not support this kind of functionality especially for complex components like **Carousel**. The **Dropdown** supported nesting with our previous versions, but has been removed in favor for RTL support and automatic repositioning, but other components like **Tab** or **Collapse** might work, just keep in mind it wasn't tested or developed with nesting in mind. For components like **Tooltip** and **Popover** it wouldn't make sense.
 
 ## Can I re-initialize on targets already initialized?
 The answer is **YES**. Some components like **Carousel** or **Modal** even have a special handling to allow you to call `.dispose()` or `new BSN.Modal('#target').show()`, just to call the instance method.
