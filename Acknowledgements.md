@@ -32,7 +32,7 @@ BSN doesn't include any sanitization utility itself, however both **Tooltip** an
 ## All Components Can Be Initialized Automatically
 If you include the library in your site and all elements use proper markup, everything including **Tooltip** and **Popover** are initialized on load via their **DATA API** specific attributes. To disable the automatic initialization, you can either create a custom build to exclude components initialization OR don't use the specific DATA API attributes in your markup. Totally up to you!
 
-In addition, the initialization callbacks will also look into `CustomElement.shadowRoot` to initialize any eligible elements, a feature showcased in the demo with **Tooltip** and **Popover**.
+In addition, the initialization callbacks will also look into `CustomElement` LightDOM to initialize any eligible elements, a feature showcased in the demo with **Tooltip** and **Popover**.
 
 ## Use The Build Files
 The library is ES6+ sourced which means that you might not use the files in the `/src` folder right away, except some modern browsers with ES6+ support. The library provides UMD and ESM bundles, minified and un-minified as well as individual components are ESM modules for the latest stable Bootstrap version, all in the `/dist` folder.
