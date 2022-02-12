@@ -42,7 +42,7 @@ Make use of tree-shaking to the max, so you can create de-duped bundles by impor
 ## Some Features Have Been Slightly Altered
 For instance we don't have a `show` option for **Modal** due to the flexibility nature of native JavaScript, Bootstrap 5 also deprecated this option; but that's fully explained for each component in the demo page.
 
-Also we don't sport any options like `html` for **Popover** / **Tooltip** since we already use `Element.innerHTML` to fill in the title and / or content into the designated template. However, when initializing via JavaScript, you can set the title and/or content options of your tooltips/popovers as `HTMLElement` which is pretty neat.
+Also we don't sport any options like `html` for **Popover** / **Tooltip** since these components will try to use whatever you configure to fill in the title and / or content into the designated template. However, when initializing via JavaScript, you can set the title and/or content options of your tooltips/popovers as `HTMLElement` which is pretty neat.
 
 
 ## Some features are even better
