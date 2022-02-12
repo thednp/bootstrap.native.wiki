@@ -42,7 +42,7 @@ You've loaded the library and you're ready to go:
 
 ```js
 // your script
-var myModal = new BSN.Modal('[data-toggle="modal"]', options);
+var myModal = new BSN.Modal('[data-bs-toggle="modal"]', options);
 ```
 
 ## ES6+ Basic Example
@@ -133,7 +133,7 @@ import Alert from './components/alert-native.js'
 // add more components you need HERE
 
 // OPTIONAL if you use your own init scripting
-componentsInit.Alert = [ Alert, '[data-dismiss="alert"]']  
+componentsInit.Alert = [ Alert, '[data-bs-dismiss="alert"]']  
 // add other components similarly here
 
 // bulk initialize all components
