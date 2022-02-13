@@ -1,4 +1,4 @@
-## Welcome to the `bootstrap.native` wiki!
+## Welcome to the ***bootstrap.native*** wiki!
 
 Before you go ahead with using the library, make sure to take a minute to check:
 * [Acknowledgements](/thednp/bootstrap.native/wiki/Acknowledgements)
