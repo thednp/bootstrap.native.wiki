@@ -1,31 +1,4 @@
-## Functions
-
-<dl>
-<dt><a href="#getAttribute">getAttribute(element, attribute)</a></dt>
-<dd><p>Shortcut for <code>HTMLElement.getAttribute()</code> method.</p>
-</dd>
-<dt><a href="#getAttributeNS">getAttributeNS(element, attribute, [ns])</a></dt>
-<dd><p>Shortcut for <code>SVGElement.getAttributeNS()</code> method.</p>
-</dd>
-<dt><a href="#hasAttribute">hasAttribute(element, attribute)</a></dt>
-<dd><p>Shortcut for <code>HTMLElement.hasAttribute()</code> method.</p>
-</dd>
-<dt><a href="#hasAttributeNS">hasAttributeNS(element, att, [ns])</a></dt>
-<dd><p>Shortcut for <code>SVGElement.hasAttributeNS()</code> method.</p>
-</dd>
-<dt><a href="#removeAttribute">removeAttribute(element, attribute)</a></dt>
-<dd><p>Shortcut for <code>HTMLElement.removeAttribute()</code> method.</p>
-</dd>
-<dt><a href="#removeAttributeNS">removeAttributeNS(element, att, [ns])</a></dt>
-<dd><p>Shortcut for <code>HTMLElement.removeAttributeNS()</code> method.</p>
-</dd>
-<dt><a href="#setAttribute">setAttribute(element, attribute, value)</a></dt>
-<dd><p>Shortcut for <code>HTMLElement.setAttribute()</code> method.</p>
-</dd>
-<dt><a href="#setAttributeNS">setAttributeNS(element, att, value, [ns])</a></dt>
-<dd><p>Shortcut for <code>SVGElement.setAttributeNS()</code> method.</p>
-</dd>
-</dl>
+# Attributes (src/attr)
 
 <a name="getAttribute"></a>
 
@@ -42,7 +15,7 @@ Shortcut for `HTMLElement.getAttribute()` method.
 <a name="getAttributeNS"></a>
 
 ## getAttributeNS(element, attribute, [ns])
-Shortcut for `SVGElement.getAttributeNS()` method.
+Shortcut for `HTMLElement.getAttributeNS()` method.
 
 **Kind**: global function  
 
@@ -67,7 +40,7 @@ Shortcut for `HTMLElement.hasAttribute()` method.
 <a name="hasAttributeNS"></a>
 
 ## hasAttributeNS(element, att, [ns])
-Shortcut for `SVGElement.hasAttributeNS()` method.
+Shortcut for `HTMLElement.hasAttributeNS()` method.
 
 **Kind**: global function  
 
