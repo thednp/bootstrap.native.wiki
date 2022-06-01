@@ -1,6 +1,12 @@
 ## Before you go
 Highly recommended read, the [TL;DR](https://github.com/thednp/bootstrap.native/wiki/Acknowledgements) of this library is actually cool. This library doesn't require any major third party library like Popper.js, but a small [set of CSS style rules](https://github.com/thednp/bootstrap.native/wiki/Acknowledgements#additional-styling).
 
+## Run the tests suite (new)
+* [Download](https://github.com/thednp/bootstrap.native/archive/refs/heads/master.zip) the package from Github,
+* unpack/unzip and open the folder with your editor,
+* open your editor terminal and make sure the root of the folder is your current folder
+* run `npm run cypress` to open the Cypress console OR `npm run test` to run the tests headless
+
 ## Load from CDN
 To load the library from CDN, drop one of these lines below before your ending `<head>` or `</body>` tag.
 
