@@ -1,3 +1,5 @@
+**Important** Starting with BSN v4.2, we discontinued our Bootstrap V4 version with its polyfills and all, to focus more on the upcoming Bootstrap 5.2+ versions.
+
 Starting with BSN v4.1, the V4 and V5 packages use different utilities and functionality, especially around browser detection and fallback, which means the V5 no longer supports IE as well as early versions of Microsoft Edge.
 
 The BSN components are tested to work nearly perfect in all major browsers, including semi-legacy browsers starting with IE10. On the other hand BSN V4 supports IE10+ and there is a set of browsers that still require help.
