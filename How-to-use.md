@@ -12,8 +12,6 @@ Highly recommended read, the [TL;DR](https://github.com/thednp/bootstrap.native/
 To load the library from CDN, drop one of these lines below before your ending `<head>` or `</body>` tag.
 
 **jsdelivr repository**
-
-Bootstrap 5
 ```markup
 <script src="https://cdn.jsdelivr.net/npm/@thednp/bootstrap.native@latest/dist/bootstrap-native.js"></script>
 ```
