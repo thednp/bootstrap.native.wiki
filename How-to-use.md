@@ -33,7 +33,7 @@ You've loaded the library and you're ready to go:
 
 ```js
 // your script
-var myModal = new BSN.Modal('[data-bs-toggle="modal"]', options);
+var myModal = new BSN.Modal('#myModal', options);
 ```
 
 ## Basic Example
@@ -43,7 +43,7 @@ import BSN from "@thednp/bootstrap.native";
 
 let myBtnInit = new BSN.Button('#myBtnID');
 ```
-Alternatively you can use individual components as modules:
+Alternatively you can use individual components as modules, tree-shaking:
 
 ```js
 import { Button } from '@thednp/bootstrap.native'
