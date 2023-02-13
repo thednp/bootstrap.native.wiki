@@ -13,7 +13,7 @@ To load the library from CDN, drop one of these lines below before your ending `
 
 **jsdelivr repository**
 ```markup
-<script src="https://cdn.jsdelivr.net/npm/@thednp/bootstrap.native@latest/dist/bootstrap-native.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap.native@latest/dist/bootstrap-native.js"></script>
 ```
 
 ## Working locally
@@ -37,14 +37,14 @@ var myModal = new BSN.Modal('#myModal', options);
 ## Basic Example
 You can import the entire library into your application and roll it out:
 ```js
-import BSN from "@thednp/bootstrap.native";
+import BSN from "bootstrap.native";
 
 let myBtnInit = new BSN.Button('#myBtnID');
 ```
 Alternatively you can use individual components as modules, tree-shaking:
 
 ```js
-import { Button } from '@thednp/bootstrap.native'
+import { Button } from 'bootstrap.native'
 
 let myBtnInit = new Button('#myBtnID');
 ```
@@ -56,7 +56,7 @@ let myBtnInit = new Button('#myBtnID');
 This package can be installed using npm by using the command below.
 
 ```
-$ npm install @thednp/bootstrap.native
+$ npm install bootstrap.native
 ```
 
 
@@ -109,7 +109,7 @@ The library can be loaded easily via **RequireJS** or **CommonJS**, so if you ar
 
 ```js
 // reference the library as dependency
-var BSN = require("@thednp/bootstrap.native");
+var BSN = require("bootstrap.native");
 
 // Create a Button instance:
 var btn = new BSN.Button(element,option);
@@ -117,7 +117,7 @@ var btn = new BSN.Button(element,option);
 
 Alternatively you can use individual components as modules:
 ```js
-var { Button } = require("@thednp/bootstrap.native");
+var { Button } = require("bootstrap.native");
 
 var myBtnInit = new Button('#myBtnID');
 ```
