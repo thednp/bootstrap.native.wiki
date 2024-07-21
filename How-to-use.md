@@ -44,7 +44,7 @@ let myBtnInit = new BSN.Button('#myBtnID');
 Alternatively you can use individual components as modules, tree-shaking:
 
 ```js
-import { Button } from 'bootstrap.native'
+import Button from 'bootstrap.native/button'
 
 let myBtnInit = new Button('#myBtnID');
 ```
@@ -117,7 +117,7 @@ var btn = new BSN.Button(element,option);
 
 Alternatively you can use individual components as modules:
 ```js
-var { Button } = require("bootstrap.native");
+var Button = require("bootstrap.native/button");
 
 var myBtnInit = new Button('#myBtnID');
 ```
