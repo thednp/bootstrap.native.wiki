@@ -37,7 +37,7 @@ var myModal = new BSN.Modal('#myModal', options);
 ## Basic Example
 You can import the entire library into your application and roll it out:
 ```js
-import BSN from "bootstrap.native";
+import * as BSN from "bootstrap.native";
 
 let myBtnInit = new BSN.Button('#myBtnID');
 ```
