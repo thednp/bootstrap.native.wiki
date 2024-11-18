@@ -7,7 +7,7 @@ Some component public methods may have different names, but stay cool, for each 
 An important difference however is that the jQuery version will bind events globally and delegate the handlers to elements allowing the plugins to work with later added elements, more details [here](#does-it-work-with-later-added-elements).
 
 ## Does it work with legacy browsers?
-The answer is **No**, Bootstrap Native V5 is not compatible with IE10+ and early Edge versions, so please make sure to check the [browser support](https://github.com/thednp/bootstrap.native/wiki/Browser-support) wiki page for an in depth guide on how to enable legacy browsers to use the library.
+The answer is **No**, Bootstrap Native V5 is not compatible with IE10+ and early Edge versions, so please make sure to check the [browser support](https://github.com/thednp/bootstrap.native/wiki/Browser-support) wiki page for detailed information.
 
 ## Does it use DATA API?
 The answer is **YES**, but it's different from the original version. The original version relies on jQuery's `data()` method to store functionality at the node level, while we only use the `data-bs-toggle="dropdown"` or `data-bs-target="#myTarget"` as a means of elements query or setting component options.
