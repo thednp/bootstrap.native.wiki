@@ -7,7 +7,7 @@ Some component public methods may have different names, but stay cool, for each 
 An important difference however is that the jQuery version will bind events globally and delegate the handlers to elements allowing the plugins to work with later added elements, more details [here](#does-it-work-with-later-added-elements).
 
 ## Does it work with legacy browsers?
-The answer is **YES**, Bootstrap Native V4 is now compatible IE10+ so please make sure to check the [browser support](https://github.com/thednp/bootstrap.native/wiki/Browser-support) wiki page for an in depth guide on how to enable legacy browsers to use the library. However our V5 package does not support legacy browsers, which is inline with the original library.
+The answer is **No**, Bootstrap Native V5 is not compatible with IE10+ and early Edge versions, so please make sure to check the [browser support](https://github.com/thednp/bootstrap.native/wiki/Browser-support) wiki page for an in depth guide on how to enable legacy browsers to use the library.
 
 ## Does it use DATA API?
 The answer is **YES**, but it's different from the original version. The original version relies on jQuery's `data()` method to store functionality at the node level, while we only use the `data-bs-toggle="dropdown"` or `data-bs-target="#myTarget"` as a means of elements query or setting component options.
@@ -28,13 +28,13 @@ The answer is **NO**, however you can trigger `show()` for other modal elements 
 The answer is **YES**, starting with version 2.0.26.
 
 ## Does the library support passive events?
-The answer is **YES**, also starting with version 2.0.26.
+The answer is **YES**, starting with version 2.0.26. However starting with v5.1.x, all `resize`/`scroll` event listeners have been replaced with ResizeObserver or Intersection observer to eliminate any potential performance issue.
 
 ## Does it work with `CustomElement`s?
 The answer is **YES**, but not out of the box, so please check [this comment](https://github.com/thednp/bootstrap.native/issues/102#issuecomment-273203567) to learn more about a user's experiment.
 
 ## Does it work with later added elements?
-The answer is **NO** in most cases. As discussed in [this topic](https://github.com/thednp/bootstrap.native/issues/102), and several other instances ([#62](https://github.com/thednp/bootstrap.native/issues/62), [#60](https://github.com/thednp/bootstrap.native/issues/60)), the event listeners used by the components are not bound to the `document` and delegated to specific elements like jQuery plugins do, rather we took a more performance oriented approach and decided to bind event handlers to elements themselves, for performance reasons.
+The answer is **NO** in most cases. As discussed in [this topic](https://github.com/thednp/bootstrap.native/issues/102), and several other instances ([#62](https://github.com/thednp/bootstrap.native/issues/62), [#60](https://github.com/thednp/bootstrap.native/issues/60)), the event listeners used by the components are not bound to the `document` and delegated to specific elements like jQuery plugins do, rather we took a more performance oriented approach and decided to bind event handlers to elements themselves.
 
 When you add a new element to your page, you need to make sure you initialize it the right away:
 
@@ -43,6 +43,6 @@ When you add a new element to your page, you need to make sure you initialize it
 var myElement = document.getElementById('myElement');
 
 // initialize with the corresponding component
-var myCarousel = new BSN.Carousel(myElement,options);
+var myCarousel = new BSN.Carousel(myElement, options);
 ```
 More on jQuery plugins implementation [here](#does-it-use-data-api).
