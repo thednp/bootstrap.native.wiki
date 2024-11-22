@@ -9,8 +9,6 @@ The [demo page for BSN](http://thednp.github.io/bootstrap.native/index.html) pro
 
 The library tooling for code formatting and/or linting has been replaced with build-in Deno 2 tools for an easier long term maintenance.
 
-The [demo page](http://thednp.github.io/bootstrap.native) provides all the guides and examples you need to get started right away.
-
 
 ## TypeScript
 
