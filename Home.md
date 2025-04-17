@@ -8,5 +8,3 @@ Before you go ahead with using the library, make sure to take a minute to check:
 * [About](/thednp/bootstrap.native/wiki/About)
 
 I hope you're all good, now let's get to working!
-
-
