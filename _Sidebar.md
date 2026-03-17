@@ -1,9 +1,8 @@
 **How To Direct Links**
+* [Installation](https://github.com/thednp/bootstrap.native/wiki/How-to-use#installation)
 * [CDN Links](https://github.com/thednp/bootstrap.native/wiki/How-to-use#load-from-cdn)
 * [Locally Hosted](https://github.com/thednp/bootstrap.native/wiki/How-to-use#working-locally)
-* [ES5 Example](https://github.com/thednp/bootstrap.native/wiki/How-to-use#es5-basic-example)
-* [ES6 Example](https://github.com/thednp/bootstrap.native/wiki/How-to-use#es6-basic-example)
-* [npm](https://github.com/thednp/bootstrap.native/wiki/How-to-use#npm)
+* [HTML Example](https://github.com/thednp/bootstrap.native/wiki/How-to-use#html-basic-example)
+* [TS/ESM Example](https://github.com/thednp/bootstrap.native/wiki/How-to-use#typescriptesnext-basic-example)
 * [Dynamic Content](https://github.com/thednp/bootstrap.native/wiki/How-to-use#dynamic-content)
 * [RequireJS/CommonJS](https://github.com/thednp/bootstrap.native/wiki/How-to-use#requirejs-commonjs)
-* [Factory Methods](https://github.com/thednp/bootstrap.native/wiki/How-to-use#note-about-the-factory-methods)
