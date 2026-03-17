@@ -9,7 +9,7 @@ npm install bootstrap.native
 ```
 
 ```bash
-pnpm install bootstrap.native
+pnpm add bootstrap.native
 ```
 
 ```bash
@@ -35,7 +35,12 @@ git clone https://github.com/thednp/bootstrap.native.git
 ## Load from CDN
 To load the library from CDN, drop one of these lines below before your ending `<head>` or `</body>` tag.
 
-**jsdelivr repository**
+**versions starting 5.1.7**
+```markup
+<script src="https://cdn.jsdelivr.net/npm/bootstrap.native@latest/dist/bootstrap-native.min.js"></script>
+```
+
+**version up to 5.1.6**
 ```markup
 <script src="https://cdn.jsdelivr.net/npm/bootstrap.native@latest/dist/bootstrap-native.js"></script>
 ```
@@ -45,7 +50,7 @@ To load the library from CDN, drop one of these lines below before your ending `
 If you have to host the library in your project folders, [download the package](https://github.com/thednp/bootstrap.native/archive/master.zip) at Github, unpack it, copy the minified `.js` file from `dist/` folder into your application's assets folder, then simply drop this line (according to your application assets folders) before your ending `</body>` tag. You can also link the library in the `<head>`.
 
 ```markup
-<script src="../assets/js/bootstrap-native.js"></script>
+<script src="../assets/js/bootstrap-native.min.js"></script>
 ```
 
 The `/src` folder contains the Typescript source code and cannot be imported. Only the files specified in the [exports](https://github.com/thednp/bootstrap.native/wiki/Acknowledgements#module-exports) can be imported.
@@ -116,6 +121,8 @@ document.addEventListener('eventName', function(){
 ```
 
 ## RequireJS, CommonJS
+**IMPORTANT**: starting with BSN v5.1.7+, CJS packaging is deprecated, but CommonJS compatibility is supported via code instrumentation powered by tsdown.
+
 BSN is compatible with anything you want to build for, thanks to its Typescript source and tools like Vite. It will work correctly in **CommonJS**.
 
 The library can be loaded easily via **RequireJS** or **CommonJS**, so if you are using a module loader, you can also use this library via `require()` as well. Here's how to do it:
@@ -136,10 +143,3 @@ var myBtnInit = new Button('#myBtnID');
 ```
 
 **Important note**: If you are working in a virtual browser environment (i.e. running front-end tests in **NodeJS**), `bootstrap.native` requires both `window` and `document` to be in scope. You will need to use a mock browser.
-
-
-## Note About the Factory Methods
-
-As mentioned before, the object properties of the exported object, when using `require()`, are actual classes when `document` and `window` are given - in which case we are sure to be facing an actual browser - and if absent, will be factory methods.
-
-So when using `bootstrap.native` inside of a **NodeJS** app, make sure you create a proper Browser-like environment first to avoid unexpected behavior.
